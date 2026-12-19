@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why trust it · SHEENA</title>
+<meta name="description" content="How SHEENA keeps an AI assistant's mistakes visible: checks before every save, null tests, an independent review, and a record of everything.">
+<link rel="icon" href="Kit/design/sheena-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="Kit/design/tokens.css">
+<link rel="stylesheet" href="site.css">
+<!-- Published at the top of the GitHub repository, so every path is relative to the repository: Kit/ and Training/ are
+     copied there from OneDrive, and downloads/ is made by the upload. The header and footer are the same on every page. -->
+</head><body>
+
+<header><div class="bar">
+  <a href="index.html"><img class="s" src="Kit/design/sheena-logo.svg" alt="SHEENA: home"></a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a href="how.html">How it runs</a><a href="trust.html" aria-current="page">Why trust it</a><a href="start.html">Get started</a><a href="video.html">Video</a></nav>
+  <img class="g" src="Training/source/assets/st-jude-global-logo.png" alt="St. Jude Global">
+</div></header>
+
+<div class="pagehead"><div class="wrap"><p class="kick">Why trust it</p><h1>Built so that mistakes show</h1><p>An AI assistant can be confidently wrong. SHEENA does not ask you to trust it. It makes the assistant show its work, test it, and say what it left out.</p></div></div>
+<div class="wrap">
+<section id="trust">
+  <div class="trust">
+    <div class="card"><h5>Checks before every save</h5><p>A version can be saved only when the project's checks pass on exactly those files. The inputs, the structure, the random numbers and the dashboard are all checked.</p></div>
+    <div class="card"><h5>Null tests you choose</h5><p>For example: a patient who gets no treatment must come out like the comparator. You choose which apply. They always run, and a result that does not pass is always reported.</p></div>
+    <div class="card"><h5>An independent review</h5><p>Before Gate 4 a fresh session, with a different AI model where possible, reviews the model without the history of the build. No finding may be left undecided.</p></div>
+    <div class="card"><h5>A record of everything</h5><p>Every message, decision, check and run is logged with the time. The whole conversation is kept with each version, to hand to a co-author, a journal or a reviewer. Each released project also carries a report on how AI was used, built from those records and set against ELEVATE-GenAI and NICE's draft framework on AI methods.</p></div>
+    <div class="card"><h5>An old model, reproduced first</h5><p>An existing model is rebuilt and compared with its own output, patient by patient where the files allow. Each correction is a named switch, off by default.</p></div>
+    <div class="card"><h5>Honest about time</h5><p>Each project reports how long its analyses take. Before a long run the assistant stops and asks: run it here, send it to a computing cluster if you have one, or make it smaller.</p></div>
+  </div>
+</section>
+<section id="untested">
+  <h2>What is not yet tested</h2><h3>A draft, and it says so</h3>
+  <p class="lead">SHEENA changes often. Each draft lists what was tested, what was not, and what changed: <a href="https://github.com/nbhakta82/SHEENA/blob/main/Kit/KIT-STATUS.md">see what has and has not been tested</a>. To see where each check and review sits in a project, see <a href="how.html#map">how it runs</a>.</p>
+  <div class="after"><a class="btn primary" href="start.html">Get started</a><a class="btn" href="how.html">See how it runs</a></div>
+</section>
+</div>
+
+<footer><div class="wrap"><span><b>SHEENA</b> &nbsp;Simulation support for Health economics Evidence to Enable New Analyses for health interventions and policy</span><span>St. Jude Global &middot; St. Jude Children's Research Hospital</span>
+  <span class="foot2"><a href="index.html">Home</a><a href="how.html">How it runs</a><a href="trust.html">Why trust it</a><a href="start.html">Get started</a><a href="video.html">Video</a><a href="https://github.com/nbhakta82/SHEENA">GitHub</a><a href="https://github.com/nbhakta82/SHEENA/blob/main/Kit/KIT-STATUS.md">What has been tested</a></span></div></footer>
+<script>
+// On a narrow screen the menu scrolls sideways: show the page the reader is on.
+(() => { const n = document.querySelector('nav'), a = n && n.querySelector('[aria-current]');
+  if (n && a && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - 16; })();
+</script>
+
+</body></html>

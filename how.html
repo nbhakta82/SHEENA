@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How SHEENA runs · SHEENA</title>
+<meta name="description" content="How a SHEENA project runs: five gates the lead signs, the checks the computer runs, and where a second AI model reviews the work.">
+<link rel="icon" href="Kit/design/sheena-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="Kit/design/tokens.css">
+<link rel="stylesheet" href="site.css">
+<!-- Published at the top of the GitHub repository, so every path is relative to the repository: Kit/ and Training/ are
+     copied there from OneDrive, and downloads/ is made by the upload. The header and footer are the same on every page. -->
+</head><body>
+
+<header><div class="bar">
+  <a href="index.html"><img class="s" src="Kit/design/sheena-logo.svg" alt="SHEENA: home"></a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a href="how.html" aria-current="page">How it runs</a><a href="trust.html">Why trust it</a><a href="start.html">Get started</a><a href="video.html">Video</a></nav>
+  <img class="g" src="Training/source/assets/st-jude-global-logo.png" alt="St. Jude Global">
+</div></header>
+
+<div class="pagehead"><div class="wrap"><p class="kick">How SHEENA runs</p><h1>Five gates. Nothing passes without your signature.</h1><p>The assistant works stage by stage and stops at each gate. You read what it produced, in plain language and pictures, and sign in the form or send it back.</p></div></div>
+<div class="wrap">
+<section id="gates">
+  <h2>The gates</h2><h3>What you sign</h3>
+  <div class="gates">
+    <div class="gate"><div class="n">1</div><h5>Question</h5><p>Population, strategies, outcomes, perspective, time horizon and reference case.</p></div>
+    <div class="gate"><div class="n">2</div><h5>Structure</h5><p>A drawing of the health states and moves, the type of model, and the tests it must always pass.</p></div>
+    <div class="gate"><div class="n">3</div><h5>Evidence</h5><p>Every input value, where it came from and how sure it is. Gaps stay visible as placeholders.</p></div>
+    <div class="gate"><div class="n">4</div><h5>Validation</h5><p>What was checked, what passed, what an independent reviewer found, and what was not checked.</p></div>
+    <div class="gate"><div class="n">5</div><h5>Release</h5><p>The results, the wording, a dashboard, a workbook and a methods section.</p></div>
+  </div>
+  <p class="rule"><b>The rule that matters most:</b> the assistant never supplies a number from memory. Every value has a source you can open and check, or it is a marked placeholder. Every recommendation says what it rests on.</p>
+</section>
+
+<section id="map">
+  <h2>The whole project</h2><h3>Who does what, at each stage</h3>
+  <p class="lead">One picture from set-up to release. The top row is you: what you are asked and what you sign. The middle row is the checks the computer runs. The bottom row is where a second AI model reviews the work.</p>
+  <p class="mapnote" style="margin:0 0 10px"><span class="phone-only">Slide the picture sideways to see every stage. </span><a href="Kit/design/process-map.svg" target="_blank">Open the picture on its own</a> &middot; <a href="https://github.com/nbhakta82/SHEENA/blob/main/Kit/design/process.md">read it as a table</a></p>
+  <figure class="card map"><a href="Kit/design/process-map.svg" target="_blank"><img src="Kit/design/process-map.svg" alt="The stages of a SHEENA project from set-up to release, with what the lead is asked and signs, which checks run, and where a second AI model reviews"></a></figure>
+  <div class="rows">
+    <div class="card"><h5>You</h5><p>You decide and sign, always in a form in your browser. Five gates are signed; the other forms record a choice. Nothing passes a gate on the assistant's judgement, and any form can be opened and signed again.</p></div>
+    <div class="card"><h5>The checks</h5><p>Scripts the computer runs, at three levels:</p><ul><li><b>Quick checks</b>, in seconds, as the work goes.</li><li><b>Checks of what changed</b>, before every save: each check that an edit can affect.</li><li><b>Every check</b>, before the two signatures that rest on results (Gates 4 and 5).</li></ul></div>
+    <div class="card"><h5>A second AI model</h5><p>A fresh session on a different AI model, given the files and never the conversation. It reviews:</p><ul><li>the model, before Gate 4;</li><li>the dashboard, before you judge it, before it first goes on a public website, and again if a view changed;</li><li>anything sent outside the project that could change a result or be quoted.</li></ul><p>What it says is checked before anything is changed. You may decide a review is not made; the form then says so, and why.</p></div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap"><span><b>SHEENA</b> &nbsp;Simulation support for Health economics Evidence to Enable New Analyses for health interventions and policy</span><span>St. Jude Global &middot; St. Jude Children's Research Hospital</span>
+  <span class="foot2"><a href="index.html">Home</a><a href="how.html">How it runs</a><a href="trust.html">Why trust it</a><a href="start.html">Get started</a><a href="video.html">Video</a><a href="https://github.com/nbhakta82/SHEENA">GitHub</a><a href="https://github.com/nbhakta82/SHEENA/blob/main/Kit/KIT-STATUS.md">What has been tested</a></span></div></footer>
+<script>
+// On a narrow screen the menu scrolls sideways: show the page the reader is on.
+(() => { const n = document.querySelector('nav'), a = n && n.querySelector('[aria-current]');
+  if (n && a && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - 16; })();
+</script>
+
+</body></html>

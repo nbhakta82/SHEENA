@@ -1,0 +1,156 @@
+{
+ "id": "gate5-release",
+ "title": "Release",
+ "gate": 5,
+ "gate_name": "Release",
+ "target": "reports/release.md",
+ "intro": "This is the last gate: it says what is released and under which version. Before you sign, open each product and read it as a critical reader would: the dashboard ([the page's file or address]), the results workbook (reports/results.xlsx), the methods text (reports/methods/methods.md), the validation report, the time report and the preview of the report on how AI was used. [the one or two sentences that say what the results are and what most limits them] [write: put the dashboard, the methods (printed with tools/print_pages.py), the workbook and the preview of the report on how AI was used (reports/ai-use-report-preview.html, made by python tools/ai_use_report.py preview) in this form's \"documents\", so that each opens from the form; then take this sentence out]",
+ "items": [
+  {
+   "key": "analyses",
+   "row": "Analyses",
+   "label": "The analyses that are released: [the analyses, each with its run]. Accept them as the release's analyses?",
+   "type": "choice",
+   "help": "Each analysis named here must have a run in use in the run log; the full check tests it. Use the words base case, scenarios, one-way and probabilistic for those analyses.",
+   "options": [
+    "[the analyses, separated by ';', for example: Base case; scenarios; one-way; probabilistic]",
+    "Add or change one (say which in a comment)"
+   ],
+   "recommended": "[the analyses, separated by ';', for example: Base case; scenarios; one-way; probabilistic]"
+  },
+  {
+   "key": "products",
+   "row": "Products",
+   "label": "The products: [the products made, for example: results workbook, methods text, dashboard, time report, record of the work, report on how AI was used]",
+   "type": "choice",
+   "help": "Each product named here must exist as a file; the full check tests the workbook, the methods text and the dashboard. The report on how AI was used is built from the project's records right after you sign, with your four entries below in it; its preview, without them, is among this form's documents.",
+   "options": [
+    {
+     "value": "[the products, separated by ';', for example: Results workbook; methods; dashboard; time report; record of the work]"
+    },
+    {
+     "value": "Not yet: I have not looked at them enough (say which in a comment)",
+     "not_done": true
+    }
+   ],
+   "unsure": "Only you know whether you have read them as a critical reader would.",
+   "recommended": "[the products, separated by ';', for example: Results workbook; methods; dashboard; time report; record of the work]"
+  },
+  {
+   "key": "notdone",
+   "row": "Not done",
+   "label": "Not done, each with its reason: [the things not done, each with its reason and where the lead accepted it]. Agree?",
+   "type": "choice",
+   "help": "Nothing may be named both as released and as not done.",
+   "options": [
+    {
+     "value": "[the things not done, separated by ';']"
+    },
+    {
+     "value": "Do one of them first (say which in a comment)",
+     "not_done": true
+    }
+   ],
+   "recommended": "[the things not done, separated by ';']"
+  },
+  {
+   "key": "dashreview",
+   "row": "Dashboard review",
+   "label": "Independent review of the dashboard by another AI: [who reviewed which version and when (the AI model, or the person); or that it has not been reviewed]",
+   "type": "choice",
+   "help": "[The number of findings, how many were fixed, how many were shown not to hold, and what is left for you; the record is reports/review/dashboard-review-vN.md. If the page was not reviewed, say so here and why, take out the first option and recommend \"Not reviewed\": never name a review that did not happen.] A review by another AI finds what the session that built the page no longer sees; it does not replace your own reading of the page. You may release without one: the release then says that the page was not reviewed, with your reason. Take this entry out when the project has no dashboard.",
+   "options": [
+    {
+     "value": "[Reviewed by MODEL on DATE (version vN): N findings, each dealt with]",
+     "detail": "The findings and what was done are in the record"
+    },
+    {
+     "value": "Review it again before release",
+     "detail": "The page has changed since, or I want another reviewer",
+     "not_done": true
+    },
+    {
+     "value": "Not reviewed (say why in a comment)",
+     "detail": "Your reason goes into the release with this answer"
+    }
+   ],
+   "recommended": "[Reviewed by MODEL on DATE (version vN): N findings, each dealt with]"
+  },
+  {
+   "key": "aimodels",
+   "row": "AI models",
+   "label": "AI models: is the list below right and complete?",
+   "type": "choice",
+   "help": "[the list of models, and the words under it, that python tools/ai_use_report.py form writes]",
+   "options": [
+    "Yes: as recorded",
+    "Add or correct one (say which in a comment)"
+   ],
+   "recommended": "Yes: as recorded"
+  },
+  {
+   "key": "aiwhy",
+   "row": "Why AI was used",
+   "label": "Why AI was used",
+   "type": "longtext",
+   "help": "[the question, and what the proposal is built from, that python tools/ai_use_report.py form writes]",
+   "recommended": "[the starting text that python tools/ai_use_report.py form writes from the project's records]"
+  },
+  {
+   "key": "aidata",
+   "row": "Data and the AI provider",
+   "label": "Data and the AI provider",
+   "type": "longtext",
+   "help": "[the question, and what the proposal is built from, that python tools/ai_use_report.py form writes]",
+   "recommended": "[the starting text that python tools/ai_use_report.py form writes from the project's records]"
+  },
+  {
+   "key": "aichecks",
+   "row": "Checks by people",
+   "label": "Checks by people",
+   "type": "longtext",
+   "help": "[the question, and what the proposal is built from, that python tools/ai_use_report.py form writes]",
+   "recommended": "[the starting text that python tools/ai_use_report.py form writes from the project's records]"
+  },
+  {
+   "key": "funding",
+   "row": "Funding",
+   "label": "Funding",
+   "type": "text",
+   "help": "A report that follows CHEERS 2022 states it (item 27). The methods text takes it from here. \"None\" is an answer.",
+   "ask": {
+    "question": "Who funded this work, and did the funder have any part in its design, conduct or reporting?"
+   }
+  },
+  {
+   "key": "conflicts",
+   "row": "Conflicts of interest",
+   "label": "Conflicts of interest",
+   "type": "text",
+   "help": "A report that follows CHEERS 2022 states them (item 28), for every author. The methods text takes them from here. \"None\" is an answer. If you do not know for a co-author, say so: the release then says it is not yet known, and it has to be had before the work is submitted.",
+   "ask": {
+    "question": "Do you or your co-authors have any conflict of interest to declare?"
+   }
+  },
+  {
+   "key": "caution",
+   "row": "Caution",
+   "label": "The caution in the footer of every screen (it appears nowhere else)",
+   "type": "text",
+   "recommended": "[The caution the dashboard has now, or for a release that may be quoted: \"Released for citation: not for clinical or funding decisions on their own\"]",
+   "help": "The sentence in the footer of every screen and on every saved picture. The dashboard reads it from your signature, so the words go on the page as you sign them. [Leave out this entry when the project has no dashboard.]"
+  },
+  {
+   "key": "release",
+   "row": "Release",
+   "label": "Your signature changes files, so I will save the signed project as [the next version, for example v12], with the note \"[the note for the saved version]\". Release it?",
+   "type": "choice",
+   "help": "\"No\" signs the form as not yet released: what it names is then a plan, and nothing is checked as released. [In a practice project the first option reads \"Yes: release as [the next version] as a practice model, not for use\": the full check refuses any other yes.]",
+   "options": [
+    "Yes: release as [the next version] with that note",
+    "No: not yet"
+   ],
+   "recommended": "Yes: release as [the next version] with that note"
+  }
+ ]
+}
