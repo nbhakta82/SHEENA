@@ -1,0 +1,16 @@
+# The Python packages a SHEENA project uses. Keep the environment outside any folder that a cloud service synchronises.
+# These versions were used together for the two worked examples (December 2026). When the environment is made, record
+# what was installed: pip freeze > requirements.txt
+numpy==2.0.2
+numba==0.60.0
+pandas==2.3.3
+pyarrow==21.0.0
+# the results workbook (playbooks/7-report.md)
+openpyxl==3.1.5
+# to calculate the workbook's formula trace when checking it (cohort models)
+pycel==1.0b30
+# only for the dashboard checks; uses Chrome or Edge if its own browser is not installed
+playwright==1.60.0
+# only for the editable PDF of questions to a colleague and the reading of it when it comes back (tools/fillable_pdf.py)
+reportlab==4.2.5
+pypdf==6.21.4

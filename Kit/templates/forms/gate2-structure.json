@@ -1,0 +1,108 @@
+{
+ "id": "gate2-structure",
+ "title": "The structure of the model",
+ "gate": 2,
+ "gate_name": "Structure",
+ "target": "reports/structure.md",
+ "intro": "This is the structure I propose for the model: its states, how people move between them, and the conventions it follows. The pictures show it for each strategy; what drives each move is listed under each picture. Every entry is a proposal. Change any of them, write a comment under any entry, and save a draft if you want me to rework it; sign when it is the model you mean. No engine is written until you have signed. [write: put each strategy's structure picture in this form's \"figures\" ({\"file\": \"reports/structure-NAME.svg\", \"caption\": \"...\"}), and the lead's own drawing beside it where they shared one; then take this sentence out]",
+ "items": [
+  {
+   "key": "structure",
+   "row": "Structure",
+   "label": "The structure",
+   "type": "choice",
+   "help": "[what the structure captures and what it leaves out, in two or three plain sentences; where two or three structures are offered, what each captures, what it costs to build and run, and which I recommend and why]",
+   "options": [
+    "[the structure, or each structure offered, in a few words: one option each]",
+    "None of these: I describe what I mean in a comment (say what in a comment)"
+   ],
+   "recommended": "[the structure I recommend, as one of the options]"
+  },
+  {
+   "key": "proposals",
+   "row": "Proposals of the review",
+   "label": "My proposals after reviewing the structure as a second modeller would",
+   "type": "multi",
+   "help": "Tick the ones you accept. One you leave unticked is not made; the review keeps it as considered and declined. [each proposal in a sentence: what it changes and why. Take this entry out if the review proposes nothing]",
+   "options": [
+    "[each proposal of the review, in a few words: one option each]"
+   ],
+   "recommended": [
+    "[the proposals I recommend, each as one of the options]"
+   ]
+  },
+  {
+   "key": "type",
+   "row": "Type of model",
+   "label": "Type of model",
+   "type": "choice",
+   "help": "The simplest type that answers the question is the right one: it is quicker to build, to check and to explain. [why this type fits this question, in a sentence]",
+   "options": [
+    {
+     "value": "Cohort model (state-transition)",
+     "detail": "Follows the whole group at once through the states. Fast and easy to check; it cannot remember what happened to a person earlier unless a state is added for it"
+    },
+    {
+     "value": "Patient-level simulation",
+     "detail": "Follows one simulated person at a time. Needed when a person's history changes what happens next; slower, and its results carry chance error"
+    },
+    {
+     "value": "Decision tree",
+     "detail": "A short sequence of chances and outcomes with no passage of time. For a decision whose consequences play out soon"
+    }
+   ],
+   "recommended": "[the type of model, as one of the options]"
+  },
+  {
+   "key": "cycle",
+   "row": "Cycle length",
+   "label": "Cycle length",
+   "type": "text",
+   "help": "How often the model looks at each person: every year, month or week. Short enough that no more than one event of a kind is likely within a cycle; no shorter, since every halving doubles the computing.",
+   "recommended": "[the cycle length and the reason, for example: one year; events are rare enough that two in a year are unlikely]"
+  },
+  {
+   "key": "within",
+   "row": "Time within a cycle",
+   "label": "Time within a cycle",
+   "type": "choice",
+   "help": "A model counts moves once a cycle, but in life they happen all through it, so counting everyone where they began the cycle overstates time in the earlier state. Life-years, QALYs and costs change a little in every strategy, and the difference between strategies can change too. The published guidance does not agree on the remedy; if you have no preference, leave the first option. [write: on an update of an existing model, put the old model's own rule first among the options, as it is (for example \"As the old model: half of the first week only\"), with what it does in its detail, and recommend it: an update keeps the old model's conventions unless the lead changes them. Then take this mark out; for a new model take it out at once]",
+   "options": [
+    {
+     "value": "Half-cycle correction",
+     "detail": "Counts half of the first and half of the last cycle in each state. For: recommended by the ISPOR-SMDM report on state-transition models, the most used, what most reviewers expect, easy to check by hand. Against: it can be wrong when costs or quality of life change from cycle to cycle, and its errors need not cancel between strategies"
+    },
+    {
+     "value": "Simpson's 1/3 rule",
+     "detail": "Weights the cycles in a repeating pattern that follows the curve of people leaving a state. For: recommended for the base case by Elbasha and Chhatwal (2016), the default in the DARTH group's teaching code. Against: less familiar to reviewers, harder to check by hand"
+    },
+    {
+     "value": "No correction",
+     "detail": "Counts each cycle as it starts. For: the simplest; with cycles of a month or less the error is small. Against: with yearly cycles it overstates time in the earlier state"
+    }
+   ],
+   "recommended": "Half-cycle correction"
+  },
+  {
+   "key": "nulls",
+   "row": "Null tests",
+   "label": "The null tests of this structure",
+   "type": "text",
+   "recommended": "[the null tests you decided apply, by number and in a few words, and those you decided do not, from reports/null-tests.csv]",
+   "fixed": "decided in the form on the null tests"
+  },
+  {
+   "key": "expert",
+   "row": "Seen by a content expert",
+   "label": "Has someone outside the project who knows the disease seen the picture?",
+   "type": "choice",
+   "help": "A second pair of eyes on the picture now costs minutes; a wrong state found after the engine is built costs days. They need no software: the picture opens in any browser.",
+   "options": [
+    "Yes (say who in a comment)",
+    "Not yet: I will show it before the validation is signed (say to whom in a comment)",
+    "No, and none is planned"
+   ],
+   "unsure": "Only you know who has seen it."
+  }
+ ]
+}

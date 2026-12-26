@@ -1,0 +1,531 @@
+1
+00:00:01,500 --> 00:00:04,155
+This video shows what it is like to build,
+
+2
+00:00:04,155 --> 00:00:08,264
+check or update a decision model with SHEENA and an AI assistant:
+
+3
+00:00:08,264 --> 00:00:11,615
+what you say, what you decide, and what you get back.
+
+4
+00:00:11,615 --> 00:00:13,575
+No coding experience is needed.
+
+5
+00:00:15,380 --> 00:00:17,471
+The division of labour is simple.
+
+6
+00:00:17,471 --> 00:00:20,449
+You decide; the AI builds, checks and explains.
+
+7
+00:00:20,449 --> 00:00:23,300
+You bring the clinical and methods judgement.
+
+8
+00:00:23,300 --> 00:00:27,989
+The assistant does the coding, and it never supplies a number from memory:
+
+9
+00:00:27,989 --> 00:00:32,361
+every value has a source you can open, or it is a marked placeholder.
+
+10
+00:00:33,080 --> 00:00:35,272
+The work passes through five gates:
+
+11
+00:00:35,272 --> 00:00:39,405
+the question, the structure, the evidence, validation and release.
+
+12
+00:00:39,405 --> 00:00:42,787
+At each one, the assistant stops and asks you to sign.
+
+13
+00:00:44,620 --> 00:00:50,316
+You need Python, which is free, and an AI assistant that can work inside a folder on your
+
+14
+00:00:50,316 --> 00:00:54,092
+computer, such as Claude Code or GitHub Copilot in VS Code.
+
+15
+00:00:54,092 --> 00:00:59,916
+Download SHEENA, open its folder in the assistant, and say what you want in your own words.
+
+16
+00:00:59,916 --> 00:01:01,964
+There is no set phrase to learn.
+
+17
+00:01:02,680 --> 00:01:07,975
+The assistant checks your computer by itself, then opens one short page in your browser.
+
+18
+00:01:07,975 --> 00:01:10,984
+Each choice has its recommendation already chosen:
+
+19
+00:01:10,984 --> 00:01:15,618
+what you are doing, the name of the model, and where the project folder goes.
+
+20
+00:01:15,618 --> 00:01:17,784
+Change what you want and press Done.
+
+21
+00:01:18,520 --> 00:01:20,116
+One choice matters early.
+
+22
+00:01:20,116 --> 00:01:23,755
+A real analysis has its sources searched for and checked.
+
+23
+00:01:23,755 --> 00:01:27,011
+A practice project, for teaching or a first sketch,
+
+24
+00:01:27,011 --> 00:01:30,140
+uses your own working values and makes no search.
+
+25
+00:01:30,140 --> 00:01:36,013
+The assistant then makes the project folder, installs the software and runs the first check.
+
+26
+00:01:37,820 --> 00:01:42,343
+From here on, everything you decide comes to you as a page in your browser.
+
+27
+00:01:42,343 --> 00:01:45,299
+One page lists every form and says where you are.
+
+28
+00:01:45,299 --> 00:01:50,727
+The assistant keeps working in its chat window, and tells you when the next form is ready.
+
+29
+00:01:51,440 --> 00:01:53,309
+Every form works the same way.
+
+30
+00:01:53,309 --> 00:01:57,296
+The assistant's recommendation is already chosen, with a reason.
+
+31
+00:01:57,296 --> 00:02:03,152
+You change anything, add a comment, save a draft, and sign at the bottom when you are content.
+
+32
+00:02:03,152 --> 00:02:07,077
+The form itself writes the document, your sign-off and the log.
+
+33
+00:02:08,900 --> 00:02:13,562
+At gate one, the assistant drafts the whole question from your one sentence:
+
+34
+00:02:13,562 --> 00:02:17,488
+who decides, who enters the model, the strategies, the outcomes,
+
+35
+00:02:17,488 --> 00:02:19,758
+the perspective and the time horizon.
+
+36
+00:02:19,758 --> 00:02:21,721
+None of it is a clinical number.
+
+37
+00:02:22,440 --> 00:02:25,403
+Most entries arrive with a recommendation chosen.
+
+38
+00:02:25,403 --> 00:02:28,668
+Where only you can know the answer, nothing is chosen,
+
+39
+00:02:28,668 --> 00:02:31,872
+and the assistant says why it left the choice to you.
+
+40
+00:02:31,872 --> 00:02:34,109
+When the question is right, you sign.
+
+41
+00:02:35,940 --> 00:02:37,969
+Gate two starts with a question:
+
+42
+00:02:37,969 --> 00:02:41,647
+do you have anything that shows how you picture the model?
+
+43
+00:02:41,647 --> 00:02:46,149
+A photo of a sketch on paper, a slide, an old model, or nothing at all.
+
+44
+00:02:46,149 --> 00:02:47,417
+No is a fine answer.
+
+45
+00:02:48,120 --> 00:02:51,628
+If you share a sketch, the assistant shows it back as you drew it,
+
+46
+00:02:51,628 --> 00:02:54,179
+then reviews it the way a second modeller would.
+
+47
+00:02:54,880 --> 00:03:00,321
+You then choose between structures, each one drawn, with what it would change and why.
+
+48
+00:03:00,321 --> 00:03:03,738
+Every state and every move is a row in a simple table,
+
+49
+00:03:03,738 --> 00:03:07,851
+and a check later confirms the code contains exactly these moves.
+
+50
+00:03:08,560 --> 00:03:11,818
+With the structure, you also choose the null tests.
+
+51
+00:03:11,818 --> 00:03:12,585
+For example:
+
+52
+00:03:12,585 --> 00:03:16,674
+if nobody accepts screening, the result must equal no screening.
+
+53
+00:03:16,674 --> 00:03:20,571
+The tests you choose are run every time, and always reported.
+
+54
+00:03:22,380 --> 00:03:25,830
+At gate three you give the assistant your papers and data.
+
+55
+00:03:25,830 --> 00:03:30,945
+For each file it says what it found, what the values are, and how the model uses them.
+
+56
+00:03:30,945 --> 00:03:35,287
+You say whether that reading is correct, or ask it to look for more data.
+
+57
+00:03:36,000 --> 00:03:41,042
+Every value goes into the parameter table with its source and the sentence it came from.
+
+58
+00:03:41,042 --> 00:03:43,850
+The gate three form tells you what was confirmed,
+
+59
+00:03:43,850 --> 00:03:46,944
+and what the assistant did with each of your comments.
+
+60
+00:03:47,680 --> 00:03:52,615
+If a value cannot be found, it stays a clearly marked placeholder, never a guess,
+
+61
+00:03:52,615 --> 00:03:55,296
+and every result that depends on it says so.
+
+62
+00:03:57,100 --> 00:04:01,578
+Once the structure is approved, one page shows every number of the model,
+
+63
+00:04:01,578 --> 00:04:04,952
+grouped by type and placed on the picture you approved.
+
+64
+00:04:04,952 --> 00:04:08,633
+Each value shows its source, its range, and where it stands:
+
+65
+00:04:08,633 --> 00:04:11,393
+confirmed, a placeholder, or waiting for you.
+
+66
+00:04:12,120 --> 00:04:16,337
+Click a type, such as the effects or the costs, and its form opens.
+
+67
+00:04:16,337 --> 00:04:21,625
+For each value you can confirm it, give a paper, ask the assistant to look for data,
+
+68
+00:04:21,625 --> 00:04:23,576
+or say that something is wrong.
+
+69
+00:04:24,280 --> 00:04:28,997
+If the model needs a number the table does not have, the assistant proposes it,
+
+70
+00:04:28,997 --> 00:04:31,385
+with where it acts and why it is needed.
+
+71
+00:04:31,385 --> 00:04:34,072
+Nothing joins the table until you approve it.
+
+72
+00:04:35,900 --> 00:04:39,593
+When you ask for more data on a value, the assistant searches,
+
+73
+00:04:39,593 --> 00:04:43,465
+and records every paper it looked at and why some were set aside.
+
+74
+00:04:43,465 --> 00:04:46,265
+Each paper it keeps is abstracted the same way:
+
+75
+00:04:46,265 --> 00:04:48,528
+the design, the population, the value,
+
+76
+00:04:48,528 --> 00:04:52,460
+and what speaks for and against it compared with the value in use.
+
+77
+00:04:52,460 --> 00:04:54,247
+You say how each should count.
+
+78
+00:04:54,960 --> 00:04:55,965
+Then you decide:
+
+79
+00:04:55,965 --> 00:05:01,491
+keep the value in use, replace it with one of the papers, or keep it and add a scenario.
+
+80
+00:05:01,491 --> 00:05:06,075
+The assistant makes a proposal, and nothing changes until you press Done.
+
+81
+00:05:07,900 --> 00:05:12,386
+The assistant then writes the model in Python and tests it as it goes.
+
+82
+00:05:12,386 --> 00:05:14,501
+You do not need to read the code.
+
+83
+00:05:14,501 --> 00:05:17,129
+The checks are scripts that run, such as:
+
+84
+00:05:17,129 --> 00:05:22,961
+the code contains exactly the approved moves, and no probability falls outside zero to one.
+
+85
+00:05:23,680 --> 00:05:27,656
+When a check fails, which is normal, the assistant finds the cause,
+
+86
+00:05:27,656 --> 00:05:29,732
+fixes it and runs the checks again.
+
+87
+00:05:29,732 --> 00:05:32,640
+A version can be saved only when the checks pass.
+
+88
+00:05:33,360 --> 00:05:35,890
+Before a long run, it estimates the time.
+
+89
+00:05:35,890 --> 00:05:39,346
+If that is more than a few hours, it stops and asks you:
+
+90
+00:05:39,346 --> 00:05:44,283
+run it here, send it to a computing cluster if you have one, or make it smaller.
+
+91
+00:05:46,100 --> 00:05:49,017
+At gate four the assistant shows what was checked.
+
+92
+00:05:49,017 --> 00:05:53,567
+Every null test you chose is listed with its result, whether it passed or not.
+
+93
+00:05:54,280 --> 00:05:58,900
+Before you sign, a fresh session, with a different AI model where possible,
+
+94
+00:05:58,900 --> 00:06:02,042
+reviews the model without the history of the build.
+
+95
+00:06:02,042 --> 00:06:04,075
+No finding may be left undecided.
+
+96
+00:06:04,075 --> 00:06:08,818
+The form links to the validation report, and lists plainly what was not done.
+
+97
+00:06:08,818 --> 00:06:10,173
+You read it, and sign.
+
+98
+00:06:11,980 --> 00:06:13,542
+Gate five is the release.
+
+99
+00:06:13,542 --> 00:06:16,478
+The form links to each product for you to read:
+
+100
+00:06:16,478 --> 00:06:22,412
+a results workbook, a methods section, a dashboard, the time report and the record of the work.
+
+101
+00:06:23,120 --> 00:06:26,239
+The dashboard is one file that opens in any browser.
+
+102
+00:06:26,239 --> 00:06:31,936
+Every view says which run its numbers come from, and the footer says what they still depend on.
+
+103
+00:06:31,936 --> 00:06:34,875
+Here the footer says that the inputs are made up.
+
+104
+00:06:35,600 --> 00:06:39,547
+One tab shows which inputs move the result most, and the scenarios.
+
+105
+00:06:40,280 --> 00:06:42,130
+Another shows the uncertainty:
+
+106
+00:06:42,130 --> 00:06:46,753
+a thousand probabilistic draws, and how often each strategy comes out best.
+
+107
+00:06:46,753 --> 00:06:50,268
+When you approve the results and their wording, you sign,
+
+108
+00:06:50,268 --> 00:06:53,165
+and the release is saved as a numbered version.
+
+109
+00:06:54,980 --> 00:06:57,003
+A signature is not a locked door.
+
+110
+00:06:57,003 --> 00:06:59,639
+You can open any signed form and change it.
+
+111
+00:06:59,639 --> 00:07:04,665
+Signing again makes a new version, keeps the earlier one, and records each change.
+
+112
+00:07:05,400 --> 00:07:09,419
+The later gates are then marked as needing review, with what changed,
+
+113
+00:07:09,419 --> 00:07:12,739
+so nothing that rests on the old answer passes unnoticed.
+
+114
+00:07:14,540 --> 00:07:18,937
+You can also start from an existing model, in TreeAge, R or Excel.
+
+115
+00:07:18,937 --> 00:07:24,866
+The assistant copies the original files, unchanged, reads them without a TreeAge licence,
+
+116
+00:07:24,866 --> 00:07:27,464
+and draws the structure as it reads it.
+
+117
+00:07:27,464 --> 00:07:29,729
+You say whether that is the model.
+
+118
+00:07:30,440 --> 00:07:36,005
+Before anything changes, the model is rebuilt and made to reproduce the original results,
+
+119
+00:07:36,005 --> 00:07:38,568
+patient by patient where the files allow.
+
+120
+00:07:39,280 --> 00:07:44,576
+Each apparent problem becomes a numbered finding, with what correcting it would change.
+
+121
+00:07:44,576 --> 00:07:45,794
+You decide each one.
+
+122
+00:07:45,794 --> 00:07:51,333
+Approved corrections are switches, off by default, so the original can always be run again.
+
+123
+00:07:53,140 --> 00:07:55,324
+Every project keeps its own record.
+
+124
+00:07:55,324 --> 00:08:01,190
+The activity log holds each message you write and each decision, check and run, with the time.
+
+125
+00:08:01,190 --> 00:08:04,622
+The whole conversation is kept with each saved version.
+
+126
+00:08:04,622 --> 00:08:08,116
+You can hand it to a co-author, a journal or a reviewer.
+
+127
+00:08:08,840 --> 00:08:10,796
+Two sentences are worth keeping.
+
+128
+00:08:10,796 --> 00:08:12,568
+Start each session by asking:
+
+129
+00:08:12,568 --> 00:08:13,423
+where were we?
+
+130
+00:08:13,423 --> 00:08:15,562
+And before you trust a result, ask:
+
+131
+00:08:15,562 --> 00:08:16,968
+what did you not check?
+
+132
+00:08:18,780 --> 00:08:21,232
+SHEENA is a draft, and it changes often.
+
+133
+00:08:21,232 --> 00:08:24,113
+If you have questions, talk to Nickhill Bhakta.

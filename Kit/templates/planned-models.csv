@@ -1,0 +1,5 @@
+job,what_it_does,planned,confirmed_on,confirmed_by,used
+builder,Builds the model and runs the analyses,,,,
+helper,"Searches, sweeps and routine pieces",,,,
+reviewer,"Independent review, never shown the builder's conversation",,,,
+second_reader,"A second reading where two are wanted, apart from the first",,,,

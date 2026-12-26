@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video: getting started · SHEENA</title>
+<meta name="description" content="An eight-minute introduction to SHEENA, with captions and chapters.">
+<link rel="icon" href="Kit/design/sheena-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="Kit/design/tokens.css">
+<link rel="stylesheet" href="site.css">
+<!-- Published at the top of the GitHub repository, so every path is relative to the repository: Kit/ and Training/ are
+     copied there from OneDrive, and downloads/ is made by the upload. The header and footer are the same on every page. -->
+</head><body>
+
+<header><div class="bar">
+  <a href="index.html"><img class="s" src="Kit/design/sheena-logo.svg" alt="SHEENA: home"></a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a href="how.html">How it runs</a><a href="trust.html">Why trust it</a><a href="start.html">Get started</a><a href="video.html" aria-current="page">Video</a></nav>
+  <img class="g" src="Training/source/assets/st-jude-global-logo.png" alt="St. Jude Global">
+</div></header>
+
+<div class="pagehead"><div class="wrap"><p class="kick">Video</p><h1>Getting started with SHEENA</h1><p>Eight and a half minutes, with captions, on real SHEENA pages from a test model with made-up inputs: what you say, what you decide, and what you get back. Click a chapter to jump to it.</p></div></div>
+<div class="wrap">
+<section id="video">
+  <div class="player">
+    <div><video id="v" controls preload="metadata" playsinline poster="Training/SHEENA-Getting-Started-poster.jpg" src="Training/SHEENA-Getting-Started.mp4">
+      <track kind="captions" src="Training/SHEENA-Getting-Started.vtt" srclang="en" label="English"></video>
+    <div class="after"><span>Then:</span><a class="btn primary" href="start.html">Get started</a><a class="btn" href="how.html">See how it runs</a></div></div>
+    <div class="card chapters"><h4>Chapters</h4><ol id="ch"></ol>
+      <p class="note">Captions: CC button in the player. <a href="Training/SHEENA-Getting-Started.mp4" download>Download the video</a> (MP4, chapters built in).</p></div>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap"><span><b>SHEENA</b> &nbsp;Simulation support for Health economics Evidence to Enable New Analyses for health interventions and policy</span><span>St. Jude Global &middot; St. Jude Children's Research Hospital</span>
+  <span class="foot2"><a href="index.html">Home</a><a href="how.html">How it runs</a><a href="trust.html">Why trust it</a><a href="start.html">Get started</a><a href="video.html">Video</a><a href="https://github.com/nbhakta82/SHEENA">GitHub</a><a href="https://github.com/nbhakta82/SHEENA/blob/main/Kit/KIT-STATUS.md">What has been tested</a></span></div></footer>
+<script>
+// On a narrow screen the menu scrolls sideways: show the page the reader is on.
+(() => { const n = document.querySelector('nav'), a = n && n.querySelector('[aria-current]');
+  if (n && a && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - 16; })();
+</script>
+<script src="Training/SHEENA-Getting-Started-chapters.js"></script>
+<script>
+// Chapters come from the video build (Training/SHEENA-Getting-Started-chapters.js). #ch3 opens the third chapter.
+const v = document.getElementById('v'), list = document.getElementById('ch'), chs = window.SHEENA_CHAPTERS || [];
+list.innerHTML = chs.map(c => `<li data-t="${c.start}"><b>${c.n}</b><span>${c.title}</span><em>${c.clock}</em></li>`).join('');
+const items = [...list.children];
+if (!items.length) list.parentElement.querySelector('h4').textContent = 'Chapters are in the video';
+items.forEach(li => li.onclick = () => { v.currentTime = +li.dataset.t + 0.05; v.play(); });
+v.addEventListener('timeupdate', () => { let k = 0; chs.forEach((c, i) => { if (v.currentTime >= c.start) k = i; });
+  items.forEach((li, i) => li.classList.toggle('cur', i === k)); });
+const h = location.hash.match(/^#ch(\d+)$/);
+if (h && chs[+h[1] - 1]) { document.getElementById('video').scrollIntoView();
+  v.addEventListener('loadedmetadata', () => { v.currentTime = chs[+h[1] - 1].start; }, { once: true }); }
+</script>
+</body></html>

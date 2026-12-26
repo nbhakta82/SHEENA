@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-labelledby="t d">
+  <title id="t">SHEENA</title>
+  <desc id="d">Simulation support for Health economics Evidence to Enable New Analyses for health interventions and policy</desc>
+  <!-- Mark: three health states joined by moves; the red state is the one under discussion. Colours from tokens.css. -->
+  <g transform="translate(10,22)">
+    <rect x="0" y="0" width="156" height="156" rx="22" fill="#002856"/>
+    <path d="M46 56 L110 56" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M46 56 L78 112" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M110 56 L78 112" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="46" cy="56" r="18" fill="#399ffe"/>
+    <circle cx="110" cy="56" r="18" fill="#fff"/>
+    <circle cx="78" cy="112" r="20" fill="#D11947"/>
+  </g>
+  <text x="196" y="118" font-family="'Open Sans', system-ui, 'Segoe UI', Arial, sans-serif" font-size="96" font-weight="800"
+        letter-spacing="6" fill="#002856">SHEENA</text>
+  <rect x="198" y="136" width="70" height="6" rx="3" fill="#D11947"/>
+  <text x="198" y="172" font-family="'Open Sans', system-ui, 'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="600"
+        fill="#5d6b82">Simulation support for Health economics Evidence</text>
+  <text x="198" y="194" font-family="'Open Sans', system-ui, 'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="600"
+        fill="#5d6b82">to Enable New Analyses</text>
+</svg>

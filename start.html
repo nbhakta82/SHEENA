@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started · SHEENA</title>
+<meta name="description" content="Get started with SHEENA in three steps: download the kit, open it in an AI assistant, and say what you want.">
+<link rel="icon" href="Kit/design/sheena-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="Kit/design/tokens.css">
+<link rel="stylesheet" href="site.css">
+<!-- Published at the top of the GitHub repository, so every path is relative to the repository: Kit/ and Training/ are
+     copied there from OneDrive, and downloads/ is made by the upload. The header and footer are the same on every page. -->
+</head><body>
+
+<header><div class="bar">
+  <a href="index.html"><img class="s" src="Kit/design/sheena-logo.svg" alt="SHEENA: home"></a>
+  <nav aria-label="Pages"><a href="index.html">Home</a><a href="how.html">How it runs</a><a href="trust.html">Why trust it</a><a href="start.html" aria-current="page">Get started</a><a href="video.html">Video</a></nav>
+  <img class="g" src="Training/source/assets/st-jude-global-logo.png" alt="St. Jude Global">
+</div></header>
+
+<div class="pagehead"><div class="wrap"><p class="kick">Get started</p><h1>Three steps. No set phrase to learn.</h1><p>Download the kit, open its folder in an AI assistant, and say what you want in your own words.</p></div></div>
+<div class="wrap">
+<section id="start">
+  <div class="steps">
+    <div class="card step"><div class="k">Step 1</div><h5>Download and unzip</h5>
+      <p>Keep the SHEENA folder as it is. Each model gets its own project folder beside it; the assistant makes it for you.</p>
+      <p style="margin-top:12px"><a class="btn primary" style="padding:9px 16px;font-size:15px" href="downloads/SHEENA-Kit.zip" download>Download the kit (.zip)</a></p></div>
+    <div class="card step"><div class="k">Step 2</div><h5>Open the folder in your assistant</h5>
+      <p>Any AI assistant that can read files and run commands in a folder, such as Claude Code, GitHub Copilot in VS Code, or Gemini. A chat window alone can help you design, but cannot run the checks.</p></div>
+    <div class="card step"><div class="k">Step 3</div><h5>Say what you want</h5>
+      <p>In your own words. The assistant checks your computer by itself, opens one short page of choices in your browser with its recommendation chosen, then sets everything up.</p>
+      <div class="say"><div>&ldquo;I want to build a new model of late effects after Hodgkin lymphoma.&rdquo;</div><div>&ldquo;Can you check our old hemophilia B model?&rdquo;</div></div></div>
+  </div>
+  <div class="routes">
+    <div class="card route"><h5>Audit an existing model</h5><p>You have a TreeAge, R or Excel model and want to know it does what it says. You get a list of findings to decide, one by one.</p></div>
+    <div class="card route"><h5>Update an existing model</h5><p>New data or a new question. The original is reproduced first; every change is a named option, off by default.</p></div>
+    <div class="card route"><h5>Build a new model</h5><p>You start from a question, a sketch or a paper. The five gates take it from there.</p></div>
+  </div>
+  <div class="need">
+    <div><b>Python</b>Free. The assistant installs what it needs and shows you that it works.</div>
+    <div><b>No licensed modelling software</b>An existing TreeAge file can be read without TreeAge.</div>
+    <div><b>Your own data rules</b>Only published, aggregate or synthetic data unless you record an approval first.</div>
+    <div><b>A real analysis or a practice project</b>You say which at set-up. A practice project, for teaching or a first sketch, uses your own working values and makes no literature search.</div>
+  </div>
+</section>
+
+<section id="prompts">
+  <h2>Things worth saying</h2><h3>Six sentences that keep you in charge</h3>
+  <div class="prompts">
+    <div class="card prompt"><div class="h">Start of every session</div><div class="t">&ldquo;Where were we?&rdquo;</div></div>
+    <div class="card prompt"><div class="h">Plain language</div><div class="t">&ldquo;Explain that in plain words.&rdquo;</div></div>
+    <div class="card prompt"><div class="h">Before you trust a result</div><div class="t">&ldquo;What did you not check?&rdquo;</div></div>
+    <div class="card prompt"><div class="h">A number you doubt</div><div class="t">&ldquo;Look for more data on that one.&rdquo;</div></div>
+    <div class="card prompt"><div class="h">A change of mind</div><div class="t">&ldquo;I want to change the population.&rdquo;</div></div>
+    <div class="card prompt"><div class="h">Finishing</div><div class="t">&ldquo;Check what changed and save this version.&rdquo;</div></div>
+  </div>
+</section>
+
+<div class="cta"><div><h3>Ready?</h3><p>The kit is free: plain text files and small Python tools.</p><p class="kitmeta" style="margin-top:6px;font-size:14px"></p></div>
+  <a class="btn primary" href="downloads/SHEENA-Kit.zip" download>Download the kit</a></div>
+</div>
+
+<footer><div class="wrap"><span><b>SHEENA</b> &nbsp;Simulation support for Health economics Evidence to Enable New Analyses for health interventions and policy</span><span>St. Jude Global &middot; St. Jude Children's Research Hospital</span>
+  <span class="foot2"><a href="index.html">Home</a><a href="how.html">How it runs</a><a href="trust.html">Why trust it</a><a href="start.html">Get started</a><a href="video.html">Video</a><a href="https://github.com/nbhakta82/SHEENA">GitHub</a><a href="https://github.com/nbhakta82/SHEENA/blob/main/Kit/KIT-STATUS.md">What has been tested</a></span></div></footer>
+<script>
+// On a narrow screen the menu scrolls sideways: show the page the reader is on.
+(() => { const n = document.querySelector('nav'), a = n && n.querySelector('[aria-current]');
+  if (n && a && n.scrollWidth > n.clientWidth) n.scrollLeft += a.getBoundingClientRect().left - n.getBoundingClientRect().left - 16; })();
+</script>
+<script src="downloads/kit.js"></script>
+<script>
+// Kit details come from the upload (downloads/kit.js).
+const kit = window.SHEENA_KIT;
+if (kit) document.querySelectorAll('.kitmeta').forEach(e => e.textContent = `${kit.status ? kit.status + ' · ' : ''}updated ${kit.updated} · ${kit.files} files, ${kit.size}. Free; plain text and small Python tools.`);
+</script>
+</body></html>
