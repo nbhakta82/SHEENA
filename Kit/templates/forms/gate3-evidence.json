@@ -1,0 +1,63 @@
+{
+ "id": "gate3-evidence",
+ "title": "The values the model uses",
+ "gate": 3,
+ "gate_name": "Evidence",
+ "target": "reports/parameters.md",
+ "intro": "These are the values the model will run with: [the number of values], in [the number of types] types. You have been through the sources and the values already; this form signs the table as a whole. [the number confirmed] are confirmed and [the number of placeholders] are placeholders. [write: build the parameter page (python tools/parameter_board.py build) and put it in this form's \"documents\" ({\"file\": \"reports/parameter-board.html\", \"label\": \"Every value, with its source and its place on the structure picture\"}), so that it opens from the form; then take this sentence out]",
+ "items": [
+  {
+   "key": "values",
+   "row": "Values",
+   "label": "The values, as listed",
+   "type": "choice",
+   "help": "[what changed since you last saw the values, or: nothing has changed since the source review]. A value added after you sign is not covered by this signature: I ask you about it then.",
+   "options": [
+    "I confirm the values as listed",
+    "Something is still wrong (say what in a comment)"
+   ],
+   "recommended": "I confirm the values as listed"
+  },
+  {
+   "key": "placeholders",
+   "row": "Placeholders that remain",
+   "label": "Placeholders that remain: [each placeholder by its plain name, or None]",
+   "type": "choice",
+   "help": "A placeholder is a value with no source yet. The model runs with it, and every result that depends on it says so, on the dashboard and in the methods. [which results depend on them, in a sentence]",
+   "options": [
+    {
+     "value": "[the placeholders, by name, separated by ';', or None]: go on with them, named wherever a result depends on one"
+    },
+    {
+     "value": "Not yet: one of them needs a source first (say which in a comment)",
+     "not_done": true
+    }
+   ],
+   "recommended": "[the placeholders, by name, separated by ';', or None]: go on with them, named wherever a result depends on one"
+  },
+  {
+   "key": "ranges",
+   "row": "Ranges and distributions",
+   "label": "The range of each value, for the sensitivity analyses",
+   "type": "choice",
+   "help": "Each uncertain value is tested across a range, and drawn from a distribution in the uncertainty analysis. [where the ranges come from: the sources' intervals, or your own working ranges, named as such]. A range with no source is said to be yours.",
+   "options": [
+    "Use the ranges and distributions as listed",
+    "Change some (say which and to what in a comment)"
+   ],
+   "recommended": "Use the ranges and distributions as listed"
+  },
+  {
+   "key": "waiting",
+   "row": "Waiting for an answer",
+   "label": "Values waiting for someone's answer: [each value and who is asked, or None]",
+   "type": "choice",
+   "help": "Where a value cannot be settled until someone answers, the model can go on with the current value, named as open wherever a result depends on it. Take this entry out when nothing is waiting.",
+   "options": [
+    "Go on with the current values; they stay open until answered",
+    "Wait for the answers before any analysis"
+   ],
+   "recommended": "Go on with the current values; they stay open until answered"
+  }
+ ]
+}

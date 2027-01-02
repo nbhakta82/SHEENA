@@ -1,0 +1,16 @@
+0:00 1. Welcome
+0:14 2. Who does what: you decide, the AI builds
+0:43 3. Set up: say what you want
+1:37 4. Forms and questions: where you are
+2:09 5. Gate 1 · The question
+2:40 6. Gate 2 · The structure
+3:28 7. Gate 3 · The evidence
+4:03 8. The parameter page: every number on the picture
+4:42 9. Asking for more data: one paper at a time
+5:14 10. Build and check
+5:55 11. Gate 4 · Validation and the independent review
+6:21 12. Gate 5 · The release
+7:15 13. Signed once: what a change means
+7:47 14. Auditing or updating an existing model
+8:26 15. The record of the work
+8:55 16. Questions

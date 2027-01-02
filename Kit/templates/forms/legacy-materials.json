@@ -1,0 +1,73 @@
+{
+ "id": "legacy-materials",
+ "title": "What you have of the old model",
+ "intro": "I have copied the old model's files into the project, unchanged, and listed them ([the number of files] files; [the versions found]). Before I read them, a few things only you can tell me. “I don't know” is a fine answer to each: I will then work it out from the files and say how.",
+ "next": "I read the code and write up how the old model works, in plain language, for you to correct.",
+ "items": [
+  {
+   "key": "record",
+   "label": "Which version produced the published or reported results?",
+   "type": "choice",
+   "options": [
+    "[the versions found, one option each]",
+    "I don't know: work it out from the files"
+   ],
+   "unsure": "Only you know which one was used."
+  },
+  {
+   "key": "folders",
+   "label": "Folders that hold the old model or anything around it",
+   "type": "folders",
+   "optional": true,
+   "help": "Point me to more folders if the model's files are spread out: other versions, the code that made the tables, the workbooks where inputs were worked out. I list everything in them, copy what the model needs unchanged, and say what I copied."
+  },
+  {
+   "key": "outputs",
+   "label": "Are the original output files kept somewhere?",
+   "type": "choice",
+   "options": [
+    {
+     "value": "Yes",
+     "detail": "Say where below; large files stay where they are"
+    },
+    {
+     "value": "No, or I don't know"
+    }
+   ],
+   "unsure": "Only you know."
+  },
+  {
+   "key": "where",
+   "label": "Where are they?",
+   "type": "folders",
+   "show_if": {
+    "key": "outputs",
+    "value": [
+     "Yes"
+    ]
+   },
+   "help": "Choose the folder (or several) in your computer's folder chooser, or paste a network location. Nothing is copied now: I copy only small summary files into the project; large files stay where they are."
+  },
+  {
+   "key": "publication",
+   "label": "The publication, abstract or report the results appeared in",
+   "type": "files",
+   "optional": true,
+   "help": "Already among the copied files: [the publication files found among the copies, or none]. Add it here only if it is not, with its supplement if there is one. Kept as a source and never published with the project."
+  },
+  {
+   "key": "around",
+   "label": "Anything else around the model",
+   "type": "files",
+   "optional": true,
+   "help": "Slides, draft tables, the workbooks in which inputs were derived, earlier versions in other software, the guideline or protocol behind the inputs."
+  },
+  {
+   "key": "authors",
+   "label": "Who built the model, and can they be asked?",
+   "type": "text",
+   "optional": true,
+   "help": "They are the first readers who can say whether the rebuild is faithful."
+  }
+ ]
+}

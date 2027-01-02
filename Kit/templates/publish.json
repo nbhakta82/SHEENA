@@ -1,0 +1,10 @@
+{
+ "name": "",
+ "description": "",
+ "kind": "dashboard",
+ "file": "dashboard",
+ "page": "reports/dashboard.html",
+ "repository": "",
+ "public_confirmed": "",
+ "keep": 5
+}

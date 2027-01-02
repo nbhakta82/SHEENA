@@ -1,0 +1,265 @@
+{
+ "id": "gate1-question",
+ "title": "The question",
+ "gate": 1,
+ "gate_name": "Question",
+ "target": "decision-problem.md",
+ "intro": "This is my draft of the question the model is to answer, from what you have told me: [the lead's request in one sentence]. Every entry is a proposal. Change any of them, write a comment under any entry, and save a draft if you want me to rework it; sign when it says what you mean. Nothing is drawn or built until you have signed.",
+ "items": [
+  {
+   "key": "decision",
+   "row": "Decision and decision-maker",
+   "label": "Who decides what, and what would change their decision?",
+   "type": "longtext",
+   "help": "A model answers one decision. For example: a ministry deciding whether to pay for a treatment, which it would not do above a certain cost for each year of healthy life gained. If nobody's decision depends on the answer, say what the work is for.",
+   "recommended": "[the decision, who makes it and what would change it, in the lead's words where they gave them]"
+  },
+  {
+   "key": "name",
+   "row": "Name of the model in text that readers see",
+   "label": "What the model is called on every page a reader sees",
+   "type": "text",
+   "help": "You gave this at set-up; change it here if you want.",
+   "recommended": "[the name given at set-up]"
+  },
+  {
+   "key": "route",
+   "row": "Route",
+   "label": "What you are doing",
+   "type": "choice",
+   "options": [
+    "new",
+    "audit",
+    "update"
+   ],
+   "recommended": "[the route chosen at set-up: new, audit or update]",
+   "fixed": "decided at set-up"
+  },
+  {
+   "key": "kind",
+   "row": "Kind of project",
+   "label": "Kind of project",
+   "type": "text",
+   "recommended": "[the kind of project chosen at set-up, as decision-problem.md holds it: \"A real analysis\", or \"A practice project (teaching, a test or a first sketch): no search of the literature; results never for use\"]",
+   "fixed": "decided at set-up"
+  },
+  {
+   "key": "population",
+   "row": "Population",
+   "label": "Who enters the model",
+   "type": "longtext",
+   "help": "The people the model follows from its first day: the condition, the age, where they are treated. A number about them (how many, how old on average) comes from a source later, never from me.",
+   "recommended": "[the people who enter the model, from what the lead said]"
+  },
+  {
+   "key": "subgroups",
+   "row": "Subgroups",
+   "label": "Groups whose results you want shown separately",
+   "type": "text",
+   "help": "Each group needs its own data. \"None\" is a fine answer.",
+   "recommended": "[the subgroups the lead named, or None]"
+  },
+  {
+   "key": "strategies",
+   "row": "Strategies compared (include current practice)",
+   "label": "The options compared",
+   "type": "longtext",
+   "help": "Every option a decision-maker could choose, with current practice among them, even if nobody proposes to keep it: the others are judged against it.",
+   "recommended": "[the strategies, one on each line, current practice included]"
+  },
+  {
+   "key": "outcomes",
+   "row": "Outcomes",
+   "label": "What the model reports for each option",
+   "type": "multi",
+   "options": [
+    "Costs",
+    "Life-years",
+    "QALYs (years of life adjusted for its quality)",
+    "DALYs (years of healthy life lost)",
+    "Clinical events (say which in a comment)",
+    "Cost to the budget in each year"
+   ],
+   "help": "Choose what the decision needs; each one has to be produced, checked and explained.",
+   "recommended": [
+    "[the outcomes the decision needs, each as one of the options, or in the lead's words]"
+   ]
+  },
+  {
+   "key": "type",
+   "row": "Type of analysis",
+   "label": "Type of analysis",
+   "type": "choice",
+   "options": [
+    {
+     "value": "Cost-effectiveness analysis",
+     "detail": "Costs and health of each option, and what the extra health of one costs against another"
+    },
+    {
+     "value": "Budget impact analysis",
+     "detail": "What an option costs a payer in each of the next few years"
+    },
+    {
+     "value": "Clinical decision analysis",
+     "detail": "Health outcomes only, no costs"
+    },
+    {
+     "value": "Burden of disease",
+     "detail": "How much illness and death, in whom; no options compared"
+    },
+    {
+     "value": "Cost forecast",
+     "detail": "What care will cost over time; no options compared"
+    }
+   ],
+   "recommended": "[the type of analysis, as one of the options]"
+  },
+  {
+   "key": "perspective",
+   "row": "Perspective",
+   "label": "Whose costs and whose health count",
+   "type": "choice",
+   "options": [
+    {
+     "value": "Health-care payer",
+     "detail": "What the health system pays; health of the patients"
+    },
+    {
+     "value": "Health-care sector",
+     "detail": "All medical costs, whoever pays them"
+    },
+    {
+     "value": "Societal",
+     "detail": "Also costs outside health care: time, travel, lost work, carers"
+    }
+   ],
+   "help": "It follows from the reference case below where one is named.",
+   "recommended": "[the perspective, as one of the options or in the lead's words]"
+  },
+  {
+   "key": "reference",
+   "row": "Reference case",
+   "label": "The set of methods rules the analysis follows",
+   "type": "choice",
+   "options": [
+    {
+     "value": "US Second Panel on Cost-Effectiveness in Health and Medicine (2016)",
+     "detail": "Written for analyses in the United States; 3% discount rate; a health-care sector and a societal analysis"
+    },
+    {
+     "value": "NICE health technology evaluations manual (2022)",
+     "detail": "Written for England and Wales; 3.5% discount rate; NHS and personal social services perspective"
+    },
+    {
+     "value": "iDSI Reference Case (2014)",
+     "detail": "Written for low- and middle-income settings; 3% discount rate"
+    },
+    {
+     "value": "WHO-CHOICE",
+     "detail": "Generalised cost-effectiveness; 3% discount rate"
+    },
+    {
+     "value": "None named: the choices are stated one by one",
+     "detail": "Each is then justified on its own"
+    }
+   ],
+   "help": "A reference case fixes the discount rate and the costs to count, so that results can be compared with other studies. Say if your funder or journal asks for another. If your reference case also sets the amount a year of healthy life is taken to be worth (a willingness-to-pay threshold), add it in the comment; otherwise I ask for it with the plan of analyses. Each of these was written for a kind of setting, named beside it. [write: if the lead has chosen, or you recommend, a reference case written for another kind of setting than this analysis's, say so here in a sentence and ask in the comment whether it is meant (playbooks/1-question.md); then take this mark out, or take it out at once if they agree]",
+   "recommended": "[the reference case, as one of the options, chosen for the setting and the decision-maker; or left for the lead with \"unsure\"]"
+  },
+  {
+   "key": "discount",
+   "row": "Discount rate, costs and effects (effective annual)",
+   "label": "Discount rate for costs and for health, a year",
+   "type": "text",
+   "help": "Future costs and health count for a little less each year. The rate comes from the reference case; a different rate for costs and for health is said here.",
+   "recommended": "[the discount rate of the reference case, for example: 3% a year for costs and for health]"
+  },
+  {
+   "key": "horizon",
+   "row": "Time horizon and reason",
+   "label": "How long the model follows people, and why that is long enough",
+   "type": "text",
+   "help": "Long enough for every difference between the options to show: lifetime where an option changes survival.",
+   "recommended": "[the time horizon and the reason it is long enough]"
+  },
+  {
+   "key": "setting",
+   "row": "Setting, currency and price year",
+   "label": "Country or countries, currency and the year of prices",
+   "type": "text",
+   "recommended": "[the setting, the currency and the price year, as far as the lead said]",
+   "ask": {
+    "question": "[the fact still needed, for example: which countries, and prices of which year? Take this question out if nothing is needed]"
+   }
+  },
+  {
+   "key": "reviewers",
+   "row": "Reviewers and content experts",
+   "label": "Who will see the work before it is used",
+   "type": "text",
+   "help": "The colleagues and content experts who review the structure, the inputs and the results. Names or roles.",
+   "recommended": "[the reviewers the lead named, or: To be named before Gate 2]"
+  },
+  {
+   "key": "engagement",
+   "row": "Engagement and equity",
+   "label": "Engagement and equity",
+   "type": "choice",
+   "options": [
+    {
+     "value": "None planned",
+     "detail": "A report may say so; nothing more is needed from you"
+    },
+    {
+     "value": "Patients, the public, clinicians, payers or others affected will help shape the study (say who, about what and when in a comment)",
+     "detail": "It has to happen during the work"
+    },
+    {
+     "value": "Results will be shown by group, or a priority population weighted (say which groups in a comment)",
+     "detail": "The groups then go under Subgroups above, with their data"
+    },
+    {
+     "value": "Both (say who and which groups in a comment)"
+    }
+   ],
+   "help": "Asked now because neither can be added once the work is done. Reporting guidance (CHEERS 2022) asks a report to state both, and \"none\" is an accepted statement.",
+   "recommended": "None planned"
+  },
+  {
+   "key": "sources",
+   "row": "Sources to be used",
+   "label": "Where the model's numbers will come from",
+   "type": "longtext",
+   "help": "The papers, registries, price lists or files you already have in mind. The detail comes at Gate 3; this says what may be used.",
+   "recommended": "[the sources the lead named, or: Published sources, to be found and checked at Gate 3]"
+  },
+  {
+   "key": "patientdata",
+   "row": "Patient-level data used?",
+   "label": "Patient-level data",
+   "type": "choice",
+   "options": [
+    "no",
+    "yes"
+   ],
+   "recommended": "[no or yes, as chosen at set-up]",
+   "fixed": "decided at set-up"
+  },
+  {
+   "key": "terms",
+   "row": "Sources with terms of use (licence notices, logins) and what the lead allowed",
+   "label": "Sources with terms of use",
+   "type": "text",
+   "help": "A guideline behind a login, a price list with a licence. I read the notice on each before using it and ask you where it restricts use.",
+   "recommended": "[the sources with terms of use and what the lead allowed, or: None known yet]"
+  },
+  {
+   "key": "cluster",
+   "row": "Computing cluster (HPC) the lead can use for long runs",
+   "label": "Computing cluster for long runs",
+   "type": "text",
+   "recommended": "[none, or the cluster named at set-up]",
+   "fixed": "decided at set-up"
+  }
+ ]
+}

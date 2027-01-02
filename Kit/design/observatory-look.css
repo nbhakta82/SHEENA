@@ -1,0 +1,49 @@
+/* The dashboard look (the lead, 29 December 2026), taken from his St. Jude Global Observatory: a white page, navy
+rules instead of boxes, large light headings, and one navy band for each view's finding.
+Put this at the END of the <style> block of dashboard/template.html (made from templates/dashboard-template.html), so
+that it overrides the starter's own rules. Colours and the radius come from tokens.css. On the page: see
+reference-dashboards.md. */
+body{background:var(--white);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--navy)}header h1{text-transform:none;letter-spacing:-.01em}
+.band{background:var(--bg);color:var(--navy);padding-top:8px;padding-bottom:8px}
+.pill{background:var(--white);border:1px solid currentColor;font-size:11.5px;letter-spacing:.04em}
+nav{border-bottom:1px solid var(--navy)}nav button{color:var(--navy);font-size:11.5px;letter-spacing:.07em;padding:11px 6px 9px}nav button:hover{color:var(--red-dark)}nav .tabgroup{border-left:1px solid var(--line)}
+@media (max-width:1360px){nav button{font-size:11px;letter-spacing:.02em;padding-left:5px;padding-right:5px}}
+@media (max-width:1180px){nav{gap:1px}nav button{font-size:11px;letter-spacing:-.01em;padding-left:3px;padding-right:3px}nav .tabgroup{margin:0 3px}}
+main{padding-top:16px;gap:32px}
+.card{border:0;border-top:1px solid var(--navy);border-radius:0;box-shadow:none;padding:16px 0 14px;margin-bottom:26px;background:transparent}
+.card h2{color:var(--navy);font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.card .how{font-size:13.5px;max-width:70em}
+.sect{border-top:1px solid var(--navy);padding-top:12px}.sect+.card{border-top:0;padding-top:0}
+.sect h2{color:var(--navy);font-size:25px;font-weight:300;letter-spacing:-.01em;line-height:1.25}
+aside{background:var(--bg);border:0;border-top:1px solid var(--navy);border-radius:0;box-shadow:none}
+aside h3{color:var(--red-dark);font-size:11.5px;letter-spacing:.14em}aside .sep{border-top-color:var(--border-soft)}aside .reset{font-family:inherit}
+.fold .wh{color:var(--navy)}main.nopanel aside{padding:6px 14px}
+.toc .tb{border-radius:0;border-left-width:0}
+.counts{gap:0;margin-top:16px}
+.counts>div{border:0;border-right:1px solid var(--border-soft);border-radius:0;box-shadow:none;background:transparent;padding:4px 22px 4px 0;margin-right:22px}
+.counts>div:last-child{border-right:0;margin-right:0}
+.counts b{font-size:clamp(30px,3.7vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 6px}.counts b.none{font-size:16px}
+.cards{gap:0 36px}.cards .card{margin:0 0 26px;padding-top:16px}
+.cards .v{font-size:clamp(30px,2.8vw,46px);font-weight:700;letter-spacing:-.025em;line-height:1.1}.cards .v small{font-size:18px;font-weight:400;letter-spacing:0}.cards .v.t{font-size:18px;letter-spacing:0}
+#view:not(:has(>.hero)) .counts{margin-top:6px}
+#view:not(:has(>.hero)) .counts b{font-size:28px;font-weight:600;margin:0}
+#view:not(:has(>.hero)) .card{margin-bottom:16px;padding-top:12px}
+#view:not(:has(>.hero)) .card h2{font-size:18px}
+th{color:var(--navy);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--navy)}
+.picker{border:0;background:var(--bg);box-shadow:none}
+.btn,.pg{border-color:var(--navy);font-weight:700}.btn:hover,.pg:hover{background:var(--bg-soft)}
+#view:has(>.hero){display:flex;flex-direction:column}
+.hero{order:-1;position:relative;display:flex;flex-wrap:wrap;align-content:center;background:var(--navy);background-image:none;color:var(--white);box-shadow:none;border-radius:var(--radius);padding:28px 30px 22px;margin-bottom:30px}
+.hero h2,.hero p{flex-basis:100%}
+.hero h2{color:var(--white);font-size:clamp(28px,2.9vw,42px);font-weight:300;line-height:1.2;letter-spacing:-.022em;max-width:30em;margin-bottom:14px}.hero h2 b{font-weight:700}
+.hero p{color:var(--border);font-size:13.5px;max-width:none;margin-bottom:14px}
+.hero a{color:var(--white);border:1px solid var(--white);background:transparent;border-radius:4px;padding:9px 16px;letter-spacing:.08em}
+.hero a:first-of-type{background:var(--red);border-color:var(--red)}
+/* A view with no finding of its own: its first heading is the navy band. */
+#view:not(:has(>.hero))>.sect:not(.sect~.sect){background:var(--navy);border-top:0;border-radius:var(--radius);padding:16px 24px 15px}
+#view:not(:has(>.hero))>.sect:not(.sect~.sect) h2{color:var(--white)}#view:not(:has(>.hero))>.sect:not(.sect~.sect) p{color:var(--border)}
+@media (max-width:1180px){.hero h2{font-size:26px}.counts>div{padding-right:16px;margin-right:16px}}
+@media (max-width:860px){main{gap:16px;padding-top:16px}}
+@media (max-width:760px){.hero{order:0;padding:18px 16px 14px;min-height:0}.hero h2{font-size:23px}
+  .counts>div{border-bottom:1px solid var(--border-soft);margin-right:0;padding:10px 12px 10px 0}.counts>div:nth-child(odd){margin-right:14px}.counts>div:nth-child(even){border-right:0}.counts b{font-size:30px}.cards{gap:0 16px}.cards .v{font-size:32px}}

@@ -1,0 +1,132 @@
+{
+ "id": "gate4-validation",
+ "title": "The validation of the model",
+ "gate": 4,
+ "gate_name": "Validation",
+ "target": "reports/validation-report.md",
+ "intro": "Before any result is used: this is what was checked, what each check showed, and what was not checked and why. [the two or three things that matter most, in plain sentences: what holds, what does not, what is still open]. No analysis is run for reporting until you have signed. [write: print the report (python tools/print_pages.py reports/validation-report.md), look at its pages, and put the PDF in this form's \"documents\" ({\"file\": \"reports/validation-report.pdf\", \"label\": \"The validation report\"}), so that the lead opens what they sign from the form; then take this sentence out]",
+ "items": [
+  {
+   "key": "report",
+   "row": "The report",
+   "label": "The validation report",
+   "type": "choice",
+   "help": "Open it from the link above. It lists each step of the validation, what was done, the result and what was not checked.",
+   "options": [
+    {
+     "value": "I have read it and accept it"
+    },
+    {
+     "value": "Something in it must change first (say what in a comment)",
+     "not_done": true
+    }
+   ],
+   "unsure": "Only you can say that you have read it."
+  },
+  {
+   "key": "legacy",
+   "row": "Legacy model reproduced",
+   "label": "What reproduces of the old model: [what reproduces, to what precision, and what does not]",
+   "type": "choice",
+   "help": "[what was compared with what: the original output files patient by patient, the published tables, and what could not be compared]. Take this entry out for a new model.",
+   "options": [
+    {
+     "value": "Accept this as the reproduction of the old model"
+    },
+    {
+     "value": "Not enough: more must reproduce first (say what in a comment)",
+     "not_done": true
+    }
+   ],
+   "recommended": "Accept this as the reproduction of the old model"
+  },
+  {
+   "key": "people",
+   "row": "Review of the results by people",
+   "label": "Who reviewed the model's results, and for what?",
+   "type": "multi",
+   "other": true,
+   "unsure": "Only you know who looked at the results.",
+   "help": "Readers of AI-assisted work ask who checked the AI's work. Tick everything that was done, and add anyone else under Other in your own words. The release form takes its text on checks by people from here, and the report on how AI was used quotes it. \"Nobody other than me\" is an honest answer. [For a new model, take out the option on the comparison with the existing model; then take this sentence out]",
+   "options": [
+    "The clinical team reviewed the model's results for face validity",
+    "Statisticians reviewed the comparison with the existing model's results",
+    "A health economist or modeller outside the project reviewed the results",
+    "Nobody other than me"
+   ]
+  },
+  {
+   "key": "review",
+   "row": "Independent review",
+   "label": "Independent review of the model: [who reviewed it and when (the AI model, or the person), and how many findings; or that it has not been reviewed]",
+   "type": "choice",
+   "help": "[how many findings were fixed, how many were shown not to hold, and what is left for you below; if the model was not reviewed, say so here and why, and take out the first option: never name a review that did not happen]. A reviewer who has not seen the work finds what its maker no longer sees.",
+   "options": [
+    {
+     "value": "[Reviewed by MODEL or PERSON on DATE: N findings, each dealt with or put to you below]"
+    },
+    {
+     "value": "Have it reviewed (again) before I sign",
+     "not_done": true
+    },
+    {
+     "value": "A colleague will read it (say who and by when in a comment)"
+    },
+    {
+     "value": "Not reviewed (say why in a comment)"
+    }
+   ],
+   "recommended": "[Reviewed by MODEL or PERSON on DATE: N findings, each dealt with or put to you below]"
+  },
+  {
+   "key": "finding1",
+   "row": "Findings of the review left to the lead",
+   "label": "A finding of the review that could change the results and is not fixed: [what happens, in one sentence a clinician would say, with no name from the code]",
+   "type": "choice",
+   "help": "[write: the technical detail, which the page shows closed: the finding as the reviewer wrote it, with the names of options, files and lines. Write one entry like this for each such finding, each with a row of its own in reports/validation-report.md (\"Review finding 1\", \"Review finding 2\") named in its \"row\"; take this entry out if there is none]",
+   "options": [
+    {
+     "value": "Fix it before any analysis",
+     "detail": "I build the fix, test it and show you what it changes",
+     "rerun": {
+      "what": "[which analyses would be run again, or take \"rerun\" out and say in the detail that nothing is run again]",
+      "here": "[how long on this computer, from a timed run (python tools/time_report.py), or: not timed yet]",
+      "cluster": "[how long on the cluster; take this line out if the project has none]",
+      "changes": "[what the fix changes, measured where it can be]"
+     }
+    },
+    {
+     "value": "Go on, and state it as a limit",
+     "detail": "Nothing is run again; the validation report and the methods name it"
+    },
+    {
+     "value": "It does not hold (say why in a comment)",
+     "detail": "Nothing changes; your reason is recorded with the finding"
+    }
+   ],
+   "unsure": "This one is yours to decide.",
+   "plain": {
+    "happens": "[what the model does to patients or to results because of it, with a number from a run; or that no run has measured it]",
+    "asked": "[the one thing the lead is asked: whether to fix it before any analysis, go on and state it as a limit, or record that it does not hold; with my recommendation and its reason]",
+    "unchanged": "[what stays as it is whichever is chosen: for example the base case, the results already signed]"
+   }
+  },
+  {
+   "key": "notdone",
+   "row": "Steps not done, and the lead's view",
+   "label": "Steps of the validation not done: [each step not done, with its reason, or None]",
+   "type": "choice",
+   "help": "A step that is not done is named in the methods and on the dashboard as not done. External validation and calibration are often not possible; saying so is better than leaving a gap unstated.",
+   "options": [
+    {
+     "value": "Accept: go on, with these stated as limits"
+    },
+    {
+     "value": "Do one of them first (say which in a comment)",
+     "not_done": true
+    }
+   ],
+   "recommended": "Accept: go on, with these stated as limits"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+# run outputs: listed in runs/run-log.csv. The folders are left out because a run can write very large files; at each
+# save tools/results.py adds the small result tables of the runs in use by name, and lists what it kept in runs/kept.csv
+runs/*/
+!runs/run-log.csv
+.DS_Store
+# what the lead shared that must not be saved with versions: papers under a publisher's copyright (AGENTS.md, "Sources have terms")
+shared/
+# scratch that can be made again (a reviewer's captures, a check's cache, a trial copy): any folder named work.
+# A script behind a number that is reported is not scratch: it lives in reports/scripts/, which is saved (AGENTS.md, step 5)
+work/
+# the conversation record of a project that keeps it on this computer only (tools/transcript.py keep beside), and the
+# tool's note of which conversation files it has looked at
+log/transcripts-local/
+# a marker used while the activity log is being written
+log/.lock
+# the record of the last check belongs to this computer; tools/save.py reads it, git does not keep it
+checks/last-check.json
+# the shared copy of the version history (tools/history_sync.py); never saved inside itself
+/history/
+# published copies of the dashboard (tools/publish.py); each is the page of a saved version, so git need not keep them again
+releases/
+dist/
+# the forms' page on this computer: its address, and whether it is running (tools/form.py)
+reports/forms/.server.json
+reports/forms/.address.json
+reports/forms/.working.json
+# which forms the assistant has read since the lead finished them (kit_common.form_news): this computer's own note
+reports/forms/.seen.json
+# which chat's session opened each form (tools/form.py)
+reports/forms/.sessions.json

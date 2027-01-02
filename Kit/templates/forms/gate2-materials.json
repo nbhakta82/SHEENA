@@ -1,0 +1,70 @@
+{
+ "id": "gate2-materials",
+ "title": "What you already have",
+ "intro": "Before I draft the model's structure: do you have anything that shows how you picture it? Anything at all helps, and “no” is a fine answer. If you share something, I will draw it as you drew it, then review it as a second modeller would and send you my suggestions to accept or decline. If you share nothing, I will propose two or three structures [write: for a real analysis \"based on published models of [the decision] and methods guidance, each with its sources\"; for a practice project \"from how such models are usually built; in a practice project I make no search, so they are not checked against published models\"]. Press Done when you are finished; there is nothing to sign here.",
+ "items": [
+  {
+   "key": "have",
+   "label": "Do you have anything to share?",
+   "type": "choice",
+   "other": false,
+   "options": [
+    {
+     "value": "Yes",
+     "detail": "Add it in the box below"
+    },
+    {
+     "value": "No, propose options for me",
+     "detail": "[write: for a real analysis \"I will search published models and methods guidance and show you two or three structures, each with its sources\"; for a practice project \"I will show you two or three structures, not checked against published models (a practice project)\"]"
+    },
+    {
+     "value": "Not yet",
+     "detail": "I will start with options and add your files when you send them"
+    }
+   ],
+   "unsure": "Only you know what you have."
+  },
+  {
+   "key": "files",
+   "label": "Anything that shows the structure",
+   "type": "files",
+   "optional": true,
+   "help": "Any kind: a TreeAge or R model, slides, a spreadsheet, a paper, a Visio drawing, or a phone photo of a sketch on paper. Drop them here or choose them.",
+   "show_if": {
+    "key": "have",
+    "value": "Yes"
+   }
+  },
+  {
+   "key": "folders",
+   "label": "Or point me to folders",
+   "type": "folders",
+   "optional": true,
+   "show_if": {
+    "key": "have",
+    "value": "Yes"
+   },
+   "help": "If what you have is spread across folders (a model folder, a shared drive), choose them here instead of dragging each file. Nothing is copied until I have looked at what is there."
+  },
+  {
+   "key": "about",
+   "label": "Anything to say about them",
+   "type": "longtext",
+   "optional": true,
+   "help": "For example: which file is the current one, what it was built for, or what you think it gets wrong.",
+   "show_if": {
+    "key": "have",
+    "value": "Yes"
+   }
+  },
+  {
+   "key": "trusted",
+   "label": "Published models you would start from",
+   "type": "longtext",
+   "optional": true,
+   "help": "Papers or groups whose model of [the disease or decision] you trust. [write: for a real analysis \"Leave it empty and I will search the literature and show you the options with their sources.\"; for a practice project \"Leave it empty if you have none: in a practice project I make no search.\"]"
+  }
+ ],
+ "part_of": 2,
+ "next": "[write: for a real analysis \"I will search published models of [the decision] and methods guidance, then draft two or three structures for Gate 2, each with its sources. I will open the Gate 2 form for you when it is ready; nothing is needed from you until then.\"; for a practice project \"I will draft two or three structures for Gate 2 from what you shared and from how such models are usually built, with no search of the literature (a practice project). I will open the Gate 2 form for you when it is ready; nothing is needed from you until then.\"]"
+}

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-style="a" data-color="purple">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="An example page: a board's own color in two styles. Example numbers.">
+<title>A board's own color: the two styles (example)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+@font-face { font-family: 'Open Sans'; src: url(fonts/OpenSans-latin-wght.woff2) format('woff2'); font-weight: 300 800; font-display: swap; }
+/* Every color is a token of tokens.css. A board sets two things: its deep color and that color's pale tint. */
+html[data-color="purple"] { --board: var(--purple-deep); --board-tint: var(--purple-tint); --series: var(--purple-deep); }
+html[data-color="green"] { --board: var(--green-dark); --board-tint: var(--green-tint); --series: var(--black); }
+html[data-color="teal"] { --board: var(--teal); --board-tint: var(--teal-tint); --series: var(--black); }
+html[data-color="blue"] { --board: var(--title); --board-tint: var(--bg-tint); --series: var(--title); }
+html[data-style="a"] { --band: var(--board); --band-ink: var(--white); --band-sub: var(--white); --band-key: var(--white); --open: transparent; }
+html[data-style="b"] { --band: var(--board-tint); --band-ink: var(--black); --band-sub: var(--black); --band-key: var(--board); --open: var(--board-tint); }
+:root { --pad: clamp(14px, 2.2vw, 30px); }
+* { box-sizing: border-box; }
+html { font-family: var(--font); color: var(--black); background: var(--white); }
+body { margin: 0; font-size: 14px; line-height: 1.45; }
+button, select, input { font: inherit; color: inherit; }
+.mock { background: var(--bg); border-bottom: 1px dashed var(--grey); padding: 8px var(--pad); display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; font-size: 13px; }
+.mock fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.mock legend { float: left; padding: 0 6px 0 0; font-weight: 700; }
+.mock label { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border); border-radius: 4px; background: var(--white); padding: 0 10px; min-height: 40px; cursor: pointer; }
+.mock label:has(input:checked) { border-color: var(--black); font-weight: 700; }
+.mock i { width: 14px; height: 14px; display: block; }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--white); }
+.top { display: flex; align-items: center; gap: 20px; padding: 8px var(--pad); border-bottom: 1px solid var(--border-soft); }
+h1 { flex: none; margin: 0; font-size: 17px; line-height: 1.15; color: var(--board); font-weight: 400; letter-spacing: -.01em; }
+h1 strong { display: block; font-weight: 700; }
+.sub { margin: 0; font-size: 12px; color: var(--grey); }
+.tabs-wrap { position: relative; }
+.tabs { display: flex; gap: 2px; padding: 0 var(--pad); border-bottom: 1px solid var(--black); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; border: 0; background: none; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--black); padding: 11px 9px 7px; border-bottom: 4px solid transparent; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--board); border-bottom-color: var(--board); background: var(--open); }
+.tabs .divide { flex: none; width: 1px; background: var(--border); margin: 9px 10px; }
+.tabs-wrap.has-more::after { content: "\203A"; position: absolute; top: 0; bottom: 1px; right: 0; width: 34px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 20px; color: var(--black); background: var(--white); pointer-events: none; }
+.phone-menu, .choices-line { display: none; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 340px); align-items: start; padding: 16px var(--pad) 28px; gap: 0 clamp(20px, 2.4vw, 36px); }
+main { grid-area: 1 / 1; min-width: 0; }
+.choices { grid-area: 1 / 2; position: sticky; top: 104px; border-top: 1px solid var(--black); border-left: 1px solid var(--border-soft); padding: 10px 0 4px 16px; }
+.rail-label, .kicker { margin: 0 0 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--board); }
+.rail-label.second { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+.count { margin: 0; line-height: 1.15; }
+.count b { font-size: clamp(30px, 2.8vw, 40px); letter-spacing: -.025em; display: block; color: var(--board); }
+.count span { font-size: 13px; color: var(--grey); }
+.quick { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 32px; border: 0; border-bottom: 1px solid var(--border-soft); background: none; padding: 0 2px; cursor: pointer; font-size: 13px; text-align: left; }
+.quick small { color: var(--grey); font-size: 12px; }
+.linkbtn, .more { border: 0; background: none; color: var(--board); text-decoration: underline; cursor: pointer; padding: 0; font-size: 12.5px; }
+.linkbtn { padding-top: 6px; }
+.more { font-size: inherit; }
+.field { display: grid; gap: 3px; margin-top: 6px; }
+.field > span { font-size: 12px; color: var(--grey); }
+.field select { height: 38px; border: 1px solid var(--black); border-radius: 4px; background: var(--white); padding: 0 10px; font-weight: 600; width: 100%; }
+.small { font-size: 12.5px; color: var(--grey); margin: 4px 0 0; }
+.hero { background: var(--band); color: var(--band-ink); border-radius: var(--radius); padding: 22px 26px 20px; margin: 0 0 22px; }
+.hero h2 { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 38px); font-weight: 300; line-height: 1.2; letter-spacing: -.02em; max-width: 30em; }
+.hero h2 b { font-weight: 700; color: var(--band-key); }
+.hero p { margin: 0; color: var(--band-sub); font-size: 13.5px; max-width: 78em; }
+.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--black); margin: 0 0 26px; }
+.figure { padding: 10px 0 4px; }
+.figure .k { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--board); margin: 0; }
+.figure .v { font-size: clamp(26px, 2.5vw, 36px); font-weight: 700; color: var(--board); letter-spacing: -.02em; line-height: 1.15; margin: 2px 0; white-space: nowrap; }
+.figure .n { font-size: 12.5px; color: var(--grey); margin: 0; }
+section { border-top: 1px solid var(--black); padding: 12px 0 6px; margin: 0 0 20px; }
+section h3 { margin: 0 0 2px; font-size: 19px; letter-spacing: -.01em; }
+section .note { margin: 0 0 8px; color: var(--grey); font-size: 13px; max-width: 80em; }
+.btn { min-height: 32px; border: 1px solid var(--black); background: var(--white); border-radius: 4px; padding: 0 12px; font-weight: 700; cursor: pointer; font-size: 12.5px; white-space: nowrap; margin: 0 0 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+thead th { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: right; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--black); white-space: nowrap; }
+thead th:first-child, thead th.barhead { text-align: left; }
+tbody th { text-align: left; font-weight: 600; padding: 7px 10px 7px 0; white-space: nowrap; }
+tbody td { text-align: right; padding: 7px 10px 7px 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tbody tr { border-bottom: 1px solid var(--border-soft); }
+.barcell { width: 26%; min-width: 120px; padding-right: 0; }
+.track { position: relative; height: 14px; background: var(--grey-pale); border-radius: 2px; }
+.track .fill { position: absolute; inset: 0 auto 0 0; background: var(--series); border-radius: 2px; }
+.track .fill.red { background: var(--red); }
+.track .range { position: absolute; top: 6px; height: 2px; background: var(--black); box-shadow: 0 0 0 1px var(--white); }
+.track .range::before, .track .range::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--black); box-shadow: 0 0 0 1px var(--white); }
+.track .range::before { left: 0; } .track .range::after { right: 0; }
+.after p { margin: 8px 0 0; font-size: 13.5px; max-width: 86em; }
+.care { border-top: 2px solid var(--black); margin-top: 10px; padding-top: 8px; font-size: 13.5px; }
+.foot { background: var(--board); color: var(--white); padding: 9px var(--pad); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
+.foot .draft { background: var(--warn-bg); color: var(--warn-text); border-radius: 3px; padding: 0 7px; font-weight: 700; font-size: 11px; letter-spacing: .08em; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 1160px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } thead th { white-space: normal; vertical-align: bottom; } thead th.barhead { white-space: nowrap; } thead th, tbody td, tbody th { padding-right: 14px; } .barcell { width: 15%; min-width: 80px; } }
+@media (max-width: 860px) {
+  .tabs-wrap, .sub { display: none; }
+  .phone-menu { display: flex; align-items: center; gap: 8px; padding: 6px var(--pad); border-bottom: 1px solid var(--black); }
+  .phone-menu label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--board); }
+  .phone-menu select { flex: 1; height: 40px; border: 1px solid var(--black); border-radius: 4px; background: var(--white); font-weight: 700; padding: 0 8px; }
+  .choices-line { display: block; padding: 0 var(--pad); border-bottom: 1px solid var(--border-soft); }
+  .choices-line button { width: 100%; min-height: 42px; border: 0; background: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; padding: 0; font-size: 13px; text-align: left; }
+  .choices-line b { font-size: 15px; color: var(--board); }
+  .choices-line .go { color: var(--board); font-weight: 700; white-space: nowrap; }
+  .workspace { display: block; padding-top: 12px; }
+  .choices { display: none; position: static; margin: 0 0 16px; border-left: 0; padding-left: 0; }
+  .choices.open { display: block; }
+  .hero { padding: 16px 16px 14px; }
+  .quick, .linkbtn, .btn { min-height: 40px; }
+  .more { padding: 13px 6px; margin: -13px 0; }
+  .mock label { flex: 1 1 100%; }
+  .figure .k, .rail-label, .kicker, .foot, .foot .draft { font-size: 12px; }
+  .field > span, .quick small, .small, .linkbtn { font-size: 13px; }
+  table, tbody, tr, td, tbody th { display: block; }
+  thead { display: none; }
+  tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 0 10px; }
+  tbody th { padding: 0; font-size: 15px; white-space: normal; }
+  tbody td { padding: 0; text-align: left; white-space: normal; grid-column: 1 / -1; font-size: 13px; color: var(--grey); }
+  tbody td.pc { grid-column: 2; grid-row: 1; font-size: 17px; font-weight: 700; color: var(--board); text-align: right; }
+  tbody td.barcell { width: auto; min-width: 0; grid-row: 2; margin: 3px 0 4px; }
+  tbody td[data-label]::before { content: attr(data-label) ": "; }
+  tbody td.barcell::after { content: "Bar: 0 to 25%"; display: block; font-size: 12px; color: var(--grey); margin-top: 2px; }
+}
+</style>
+</head>
+<body>
+<div class="mock" role="region" aria-label="About this example">
+  <span><b>Example of a board's own color.</b> Example numbers. See the house-style skill, "A board's own color".</span>
+  <fieldset><legend>Style</legend>
+    <label><input type="radio" name="s" value="a" checked> A, dark banner</label>
+    <label><input type="radio" name="s" value="b"> B, pale banner</label>
+  </fieldset>
+  <fieldset><legend>Color</legend>
+    <label><input type="radio" name="c" value="purple" checked> Deep purple <i style="background:var(--purple-deep)"></i></label>
+    <label><input type="radio" name="c" value="green"> Dark green <i style="background:var(--green-dark)"></i></label>
+    <label><input type="radio" name="c" value="teal"> Teal <i style="background:var(--teal)"></i></label>
+    <label><input type="radio" name="c" value="blue"> Deep blue <i style="background:var(--title)"></i></label>
+  </fieldset>
+</div>
+<header class="site-header">
+  <div class="top">
+    <h1><span>Example Registry</span><strong>Dashboard</strong></h1>
+    <p class="sub">What was recorded, and how it ended</p>
+  </div>
+  <div class="tabs-wrap" id="tabs-wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" aria-selected="false">Overview</button><button type="button" role="tab" aria-selected="false">Patients</button><button type="button" role="tab" aria-selected="false">Treatment</button><button type="button" role="tab" aria-selected="false">Tests</button><button type="button" role="tab" aria-selected="true">Outcomes</button><button type="button" role="tab" aria-selected="false">Over time</button><button type="button" role="tab" aria-selected="false">Compare</button><span class="divide"></span><button type="button" role="tab" aria-selected="false">Methods</button><button type="button" role="tab" aria-selected="false">Data</button><button type="button" role="tab" aria-selected="false">Audit</button><button type="button" role="tab" aria-selected="false">AI use</button></nav></div>
+  <div class="phone-menu"><label for="view">View</label><select id="view"><option>Outcomes</option><option>Overview</option><option>Tests</option></select></div>
+  <div class="choices-line"><button type="button" id="open-choices" aria-expanded="false" aria-controls="choices"><span><b>2,410</b> episodes · by sex</span><span class="go" id="go">Choices ▾</span></button></div>
+</header>
+<div class="workspace">
+  <aside class="choices" id="choices" aria-label="Which episodes are counted, and the choices of this page">
+    <h2 class="rail-label">Episodes</h2>
+    <p class="count"><b>2,410</b> of 2,410 episodes <span>· 1,480 children</span></p>
+    <p class="small" style="margin-bottom:6px">All episodes are counted.</p>
+    <button type="button" class="quick">Year <small>all ▾</small></button>
+    <button type="button" class="quick">Diagnosis group <small>all ▾</small></button>
+    <button type="button" class="quick">Sex <small>all ▾</small></button>
+    <button type="button" class="linkbtn">Count all episodes again</button>
+    <h2 class="rail-label second">This page</h2>
+    <label class="field"><span>Show by</span><select><option>Sex</option><option>No groups</option><option>Diagnosis group</option></select></label>
+  </aside>
+  <main id="content">
+    <p class="kicker">Outcomes</p>
+    <div class="hero">
+      <h2><b>8.5%</b> of episodes had an adverse outcome</h2>
+      <p>188 of the 2,210 episodes that could be classified. The number follows your choice of episodes.</p>
+    </div>
+    <div class="figures">
+      <div class="figure"><p class="k">Intensive care</p><p class="v">5.1%</p><p class="n">121 of 2,380 episodes</p></div>
+      <div class="figure"><p class="k">Death</p><p class="v">1.8%</p><p class="n">41 of 2,290 episodes</p></div>
+      <div class="figure"><p class="k">Cardiopulmonary arrest</p><p class="v">0.9%</p><p class="n">21 of 2,310 episodes</p></div>
+      <div class="figure"><p class="k">Respiratory support</p><p class="v">4.8%</p><p class="n">65 of 1,350 episodes</p></div>
+    </div>
+    <section>
+      <h3>Any adverse outcome, by sex</h3>
+      <p class="note">Among episodes that could be classified. Red bars mark adverse outcomes. <button type="button" class="more" aria-expanded="false">More</button><span hidden> Each row is a group of episodes; the thin line across a bar is the range the data are compatible with.</span></p>
+      <button type="button" class="btn">Download table (CSV)</button>
+      <div class="scroll"><table><thead><tr><th scope="col">Sex</th><th scope="col">Percent</th><th scope="col">Episodes with it</th><th scope="col">Out of (with an answer)</th><th scope="col">95% range</th><th scope="col">No answer</th><th scope="col" class="barhead">Bar: 0 to 25%</th></tr></thead><tbody><tr><th scope="row">Female</th><td class="pc">8.2%</td><td data-label="Episodes with it">85</td><td data-label="Out of (with an answer)">1,040</td><td data-label="95% range">6.4 to 10.1%</td><td data-label="No answer">96</td><td class="barcell"><div class="track"><span class="fill red" style="width:32.8%"></span><span class="range" style="left:25.6%;width:14.8%"></span></div></td></tr><tr><th scope="row">Male</th><td class="pc">8.8%</td><td data-label="Episodes with it">103</td><td data-label="Out of (with an answer)">1,170</td><td data-label="95% range">7.1 to 10.6%</td><td data-label="No answer">104</td><td class="barcell"><div class="track"><span class="fill red" style="width:35.2%"></span><span class="range" style="left:28.4%;width:14.0%"></span></div></td></tr></tbody></table></div>
+      <div class="after">
+        <p><b>Difference:</b> Female minus Male: −0.6 percentage points (95% range −3.1 to +1.9).</p>
+        <div class="care"><b>Read with care.</b> In one of the groups, 44% of the "not adverse" episodes are presumed from blank answers.</div>
+      </div>
+    </section>
+    <section>
+      <h3>Intensive care, by sex</h3>
+      <p class="note">As answered on the follow-up form.</p>
+      <button type="button" class="btn">Download table (CSV)</button>
+      <div class="scroll"><table><thead><tr><th scope="col">Sex</th><th scope="col">Percent</th><th scope="col">Episodes with it</th><th scope="col">Out of (with an answer)</th><th scope="col">95% range</th><th scope="col">No answer</th><th scope="col" class="barhead">Bar: 0 to 25%</th></tr></thead><tbody><tr><th scope="row">Female</th><td class="pc">5.0%</td><td data-label="Episodes with it">56</td><td data-label="Out of (with an answer)">1,120</td><td data-label="95% range">3.7 to 6.4%</td><td data-label="No answer">16</td><td class="barcell"><div class="track"><span class="fill" style="width:20.0%"></span><span class="range" style="left:14.8%;width:10.8%"></span></div></td></tr><tr><th scope="row">Male</th><td class="pc">5.2%</td><td data-label="Episodes with it">65</td><td data-label="Out of (with an answer)">1,260</td><td data-label="95% range">4.0 to 6.5%</td><td data-label="No answer">14</td><td class="barcell"><div class="track"><span class="fill" style="width:20.8%"></span><span class="range" style="left:16.0%;width:10.0%"></span></div></td></tr></tbody></table></div>
+    </section>
+  </main>
+</div>
+<footer class="foot"><span class="draft">EXAMPLE</span><span>Example numbers. It shows a look, not a result.</span></footer>
+<script>
+(function () {
+  var root = document.documentElement, asked = (location.hash || "").replace("#", "").split(",");
+  function set(kind, value) { root.setAttribute("data-" + kind, value); document.querySelectorAll('input[name="' + kind.charAt(0) + '"]').forEach(function (r) { r.checked = r.value === value; }); }
+  if (["a", "b"].indexOf(asked[0]) >= 0) { set("style", asked[0]); }
+  if (["purple", "green", "teal", "blue"].indexOf(asked[1]) >= 0) { set("color", asked[1]); }
+  document.querySelectorAll('input[name="s"]').forEach(function (r) { r.addEventListener("change", function () { set("style", r.value); }); });
+  document.querySelectorAll('input[name="c"]').forEach(function (r) { r.addEventListener("change", function () { set("color", r.value); }); });
+  var line = document.getElementById("open-choices"), choices = document.getElementById("choices");
+  line.addEventListener("click", function () { var on = !choices.classList.contains("open"); choices.classList.toggle("open", on); line.setAttribute("aria-expanded", String(on)); document.getElementById("go").textContent = on ? "Close choices ▴" : "Choices ▾"; });
+  document.querySelectorAll(".more").forEach(function (b) { b.addEventListener("click", function () { var rest = b.nextElementSibling, open = rest.hidden; rest.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Less" : "More"; }); });
+  var wrap = document.getElementById("tabs-wrap"), tabsEl = document.getElementById("tabs");
+  function hint() { wrap.classList.toggle("has-more", tabsEl.scrollWidth - tabsEl.clientWidth - tabsEl.scrollLeft > 4); }
+  tabsEl.addEventListener("scroll", hint); window.addEventListener("resize", hint); hint(); if (document.fonts && document.fonts.ready) { document.fonts.ready.then(hint); }
+})();
+</script>
+</body>
+</html>

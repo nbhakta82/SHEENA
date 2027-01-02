@@ -1,0 +1,59 @@
+{
+ "id": "folder-review",
+ "title": "What I found in the folders",
+ "intro": "I have listed and read what you pointed me to: [the number of files, and what kinds]. Below is what I take the model to be, and what I could not find. “I do not know” is a fine answer to each: I then record the gap and who might fill it. The full list of files is in reference/inventory.csv, and what I found is written out in reports/folder-review.md. [write: put the structure pictures drawn from the files in this form's \"figures\" ({\"file\": \"reports/structure-NAME.svg\", \"caption\": \"...\"}); then take this sentence out]",
+ "next": "I go through the sources of the values with you next, one file at a time, and record each gap with the person who might fill it.",
+ "items": [
+  {
+   "key": "reading",
+   "label": "Is this the model as you know it?",
+   "type": "choice",
+   "help": "[the model in three or four plain sentences: who enters, the states and what moves people between them, the strategies, how long it runs, what it reports]",
+   "options": [
+    "Yes, that is the model",
+    "Partly (say what is different in a comment)",
+    "No (say what it is in a comment)",
+    "I do not know the model well enough to say"
+   ],
+   "unsure": "Only you can say whether I have read it as you know it."
+  },
+  {
+   "key": "version",
+   "label": "Which version made the published results?",
+   "type": "choice",
+   "help": "[the versions found, how they differ in a sentence, and which one the dates and the saved outputs point to]. Take this entry out when only one version was found.",
+   "options": [
+    "[each version found, in a few words: one option each]",
+    "I do not know: someone must be asked (say who in a comment)"
+   ],
+   "recommended": "[the version the dates and the outputs point to, as one of the options]"
+  },
+  {
+   "key": "missing1",
+   "label": "Not found: [what is missing, and why it matters]",
+   "type": "text",
+   "optional": true,
+   "help": "[Write one entry like this for each thing missing: the code that made a table, a source of a value, the outputs of the published run. Take this entry out if nothing is missing]",
+   "ask": {
+    "question": "Do you have it, or who could? A name is enough; “not known” is an answer too."
+   }
+  },
+  {
+   "key": "notread",
+   "label": "Files I could not read: [the files, and what I need instead; or None]",
+   "type": "text",
+   "optional": true,
+   "help": "Usually a PDF or a picture of the same thing is enough. Take this entry out if every file was read.",
+   "ask": {
+    "question": "Can you give me any of these in another form?"
+   }
+  },
+  {
+   "key": "else",
+   "label": "Anything else I should know before I go on",
+   "type": "longtext",
+   "optional": true,
+   "help": "For example: a file I should not rely on, a change made after publication, someone who should see the result of the check."
+  }
+ ]
+}

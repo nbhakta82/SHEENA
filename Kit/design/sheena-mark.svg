@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 156" role="img" aria-label="SHEENA">
+  <!-- The SHEENA tile alone, for small spaces (headers, favicons). Colours from tokens.css. -->
+  <rect x="0" y="0" width="156" height="156" rx="22" fill="#002856"/>
+  <path d="M46 56 L110 56 M46 56 L78 112 M110 56 L78 112" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="46" cy="56" r="18" fill="#399ffe"/>
+  <circle cx="110" cy="56" r="18" fill="#fff"/>
+  <circle cx="78" cy="112" r="20" fill="#D11947"/>
+</svg>

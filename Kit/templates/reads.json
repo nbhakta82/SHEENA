@@ -1,0 +1,3 @@
+{
+  "_note": "What each full check reads, so that tools/check.py --changed runs it again only when that changes (playbooks/5-verify.md, 'Keeping the full check short'). Add a line when a full check is written, for example \"checks/full/21_replay.py\": [\"engine\", \"inputs\", \"reference\"]. A check not listed reads everything. A long check with a --quick version: {\"folders\": [...], \"quick\": true}. \"_side_by_side\": 3 runs listed checks at once, only where none reads or writes a file another writes."
+}

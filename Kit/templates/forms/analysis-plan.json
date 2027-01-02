@@ -1,0 +1,77 @@
+{
+ "id": "analysis-plan",
+ "title": "The analyses to run",
+ "intro": "The model is checked and you have signed the validation. These are the analyses I propose to run for reporting, with how large each is and how long it should take. Each is run from a saved version and entered in the run log. [the estimate for the whole plan, from the time report, and whether any run is over four hours]",
+ "next": "I save the project, run the analyses in this order, and show you the base case on the dashboard as soon as it exists.",
+ "items": [
+  {
+   "key": "analyses",
+   "label": "The analyses",
+   "type": "multi",
+   "help": "The base case is each strategy with every value at its central estimate. One-way: each uncertain value moved across its range, one at a time. Scenarios: the alternatives you named. Uncertainty analysis: every value drawn from its distribution together, many times.",
+   "options": [
+    "Base case",
+    "One-way sensitivity analysis",
+    "Scenarios",
+    "Uncertainty analysis (probabilistic)"
+   ],
+   "recommended": [
+    "Base case",
+    "One-way sensitivity analysis",
+    "Scenarios",
+    "Uncertainty analysis (probabilistic)"
+   ]
+  },
+  {
+   "key": "scenarios",
+   "label": "The scenarios: [each scenario and what it changes, or None]",
+   "type": "longtext",
+   "help": "A scenario changes only the settings listed for it; everything else is the base case's. Add or take out lines.",
+   "recommended": "[the scenarios, one on each line]"
+  },
+  {
+   "key": "size",
+   "label": "How large the runs are",
+   "type": "choice",
+   "help": "[for a patient-level model: the number of simulated patients for each strategy, and for the uncertainty analysis the number of draws and of patients in each, from the convergence check and the pilot, with the chance error each leaves; for a cohort model: the number of draws]. More is more exact and slower.",
+   "options": [
+    "[the sizes proposed, in a few words]",
+    "Larger (say how much chance error you accept in a comment)",
+    "Smaller, to save time (say what you accept in a comment)"
+   ],
+   "recommended": "[the sizes proposed, in a few words]"
+  },
+  {
+   "key": "thresholds",
+   "label": "The amounts a year of healthy life is taken to be worth",
+   "type": "text",
+   "help": "The uncertainty analysis reports, for each amount, how often each strategy is the better buy. The amounts are yours, or your reference case's; I do not choose them. Take this entry out for an analysis with no costs.",
+   "ask": {
+    "question": "Which amounts, in the currency of the model, for each QALY or DALY? One or several."
+   }
+  },
+  {
+   "key": "voi",
+   "label": "Expected loss and the value of perfect information",
+   "type": "choice",
+   "help": "From the same draws, at no extra run: for each strategy, what choosing it is expected to forgo if it turns out not to be the best; and what removing all uncertainty would be worth, which is the most that further research could be worth. [for a patient-level model: chance error within a draw makes the value of information too high, and the results say so]",
+   "options": [
+    "Yes, report them",
+    "No"
+   ],
+   "recommended": "Yes, report them"
+  },
+  {
+   "key": "long",
+   "label": "A run estimated at more than four hours: [the run and its estimate; take this entry out if there is none]",
+   "type": "choice",
+   "help": "[what makes it long, and what each choice costs in time and in precision]",
+   "options": [
+    "Run it on this computer (say when in a comment)",
+    "Send it to the computing cluster",
+    "Make it smaller"
+   ],
+   "unsure": "This depends on when you need the computer and the result."
+  }
+ ]
+}

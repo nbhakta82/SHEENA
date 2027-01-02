@@ -1,0 +1,8 @@
+/* The same three links above the header of every dashboard (the lead, December 31, 2026; house style).
+   Set --sjlinks-edge to the header's own right padding, so that the strip ends where the logo ends. */
+.sjlinks{all:unset;box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;gap:24px;width:100%;height:28px;padding:0 var(--sjlinks-edge,24px);background:#f4f6fa;border-bottom:1px solid #dfe5ee;font:600 11px/28px 'Open Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.sjlinks a{all:unset;box-sizing:border-box;cursor:pointer;color:#002856;line-height:28px}
+.sjlinks a:hover{color:#c10f3a}
+.sjlinks a:focus-visible{outline:2px solid #1f6dc9;outline-offset:2px}
+@media (max-width:700px){.sjlinks{justify-content:space-between;gap:8px;height:40px;padding:0 var(--sjlinks-edge,16px);letter-spacing:.05em}.sjlinks a{line-height:40px}}
+@media print{.sjlinks{display:none}}
